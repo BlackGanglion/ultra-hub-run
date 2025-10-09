@@ -116,5 +116,5 @@ export const runnerList = [
     vedio_urls: [],
     postcard_urls: [],
     sponsors: ['Adidas Terrex'],
-  }
-]
+  },
+];

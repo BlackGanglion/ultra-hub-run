@@ -1,5 +1,9 @@
-import RunnerDetail from '@components/runner/Detail';
-
-export default function RunnerDetailPage() {
-  return <RunnerDetail />;
+export default async function RunnerDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  return <div>Runner {id}</div>;
 }
+

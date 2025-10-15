@@ -1,0 +1,22 @@
+{
+  "common": {
+    "appName": "UltraHub",
+    "tagline": "Base de données des athlètes de trail running"
+  },
+  "header": {
+    "home": "Accueil",
+    "runners": "Coureurs",
+    "about": "À propos"
+  },
+  "footer": {
+    "copyright": "© {year} UltraHub · Base de données des athlètes de trail running"
+  },
+  "language": {
+    "switchTo": "Changer de langue",
+    "zh": "中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français"
+  }
+}
+

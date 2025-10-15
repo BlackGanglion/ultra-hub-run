@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import LocaleProvider from '@/components/LocaleProvider';
+import zhMessages from '@/messages/zh.json';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ultra ruuner hub',
+  title: 'UltraHub - Trail Running Athletes Database',
   description:
     'ultrahub is the definitive database of elite trail runners from around the world. Find athlete profiles, social media links, race videos, and podcast interviews all in one place.',
   icons: {
@@ -16,8 +18,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html>
+      <body>
+        <LocaleProvider messages={zhMessages}>{children}</LocaleProvider>
+      </body>
     </html>
   );
 }

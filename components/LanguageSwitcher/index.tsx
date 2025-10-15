@@ -41,7 +41,7 @@ export default function LanguageSwitcher() {
   return (
     <Listbox value={locale as SupportedLocale} onChange={changeLocale} disabled={isChanging}>
       <div className="relative">
-        <ListboxButton className="relative w-full px-2 py-1.5 rounded-md bg-white/5 hover:bg-white/10 text-white text-sm transition-all disabled:opacity-50 cursor-pointer border border-white/10 hover:border-white/20 flex items-center gap-1.5 min-w-[90px] backdrop-blur-sm">
+        <ListboxButton className="relative w-full px-2 py-1.5 rounded-md bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 text-gray-900 dark:text-white text-sm transition-all disabled:opacity-50 cursor-pointer border border-gray-300 hover:border-gray-400 dark:border-white/10 dark:hover:border-white/20 flex items-center gap-1.5 min-w-[90px] backdrop-blur-sm">
           <span className="text-base leading-none">{currentLocale.flag}</span>
           <span className="flex-1 text-left truncate text-xs font-medium">{t(locale)}</span>
           <ChevronDown
@@ -52,26 +52,26 @@ export default function LanguageSwitcher() {
 
         <ListboxOptions
           transition
-          className="absolute right-0 mt-1.5 w-full min-w-[140px] origin-top-right rounded-md bg-gray-900/95 backdrop-blur-md border border-white/10 shadow-2xl ring-1 ring-black/20 focus:outline-none overflow-hidden z-50 transition duration-150 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 py-1"
+          className="absolute right-0 mt-1.5 w-full min-w-[140px] origin-top-right rounded-md bg-white dark:bg-gray-900/95 backdrop-blur-md border border-gray-200 dark:border-white/10 shadow-2xl ring-1 ring-black/5 dark:ring-black/20 focus:outline-none overflow-hidden z-50 transition duration-150 ease-out data-[closed]:scale-95 data-[closed]:opacity-0 py-1"
         >
           {locales.map((loc) => (
             <ListboxOption
               key={loc.code}
               value={loc.code}
-              className="relative cursor-pointer select-none py-1.5 px-2.5 transition-all data-[focus]:bg-white/10 data-[focus]:pl-3"
+              className="relative cursor-pointer select-none py-1.5 px-2.5 transition-all data-[focus]:bg-gray-100 dark:data-[focus]:bg-white/10 data-[focus]:pl-3"
             >
               {({ selected }) => (
                 <div className="flex items-center gap-1.5">
                   <span className="text-base leading-none">{loc.flag}</span>
                   <span
                     className={`flex-1 truncate text-xs transition-all ${
-                      selected ? 'font-semibold text-white' : 'text-gray-400 font-medium'
+                      selected ? 'font-semibold text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400 font-medium'
                     }`}
                   >
                     {t(loc.code)}
                   </span>
                   {selected && (
-                    <Check className="w-3 h-3 text-blue-400" aria-hidden="true" />
+                    <Check className="w-3 h-3 text-blue-500 dark:text-blue-400" aria-hidden="true" />
                   )}
                 </div>
               )}

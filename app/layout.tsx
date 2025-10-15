@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import LocaleProvider from '@/components/LocaleProvider';
+import LocaleProvider from '@/components/Provider/LocaleProvider';
+import { ThemeProvider } from '@/components/Provider/ThemeProvider';
 import zhMessages from '@/messages/zh.json';
 import './globals.css';
 
@@ -18,9 +19,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html>
+    <html suppressHydrationWarning>
       <body>
-        <LocaleProvider messages={zhMessages}>{children}</LocaleProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          storageKey="ultrahub-theme"
+          disableTransitionOnChange={false}
+        >
+          <LocaleProvider messages={zhMessages}>{children}</LocaleProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

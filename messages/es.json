@@ -1,6 +1,11 @@
 {
+  "home": {
+    "title": "Encuentra Tu Corredor Ultra Favorito",
+    "description": "Ultrahub es la base de datos definitiva de corredores de trail de élite de todo el mundo.",
+    "descriptionDetail": "Encuentra perfiles de atletas, enlaces de redes sociales, videos de carreras y entrevistas de podcast en un solo lugar."
+  },
   "footer": {
-    "copyright": "© {year} UltraHub · Base de datos de atletas de trail running"
+    "copyright": "© {year} Ultrahub · Base de datos de atletas de trail running"
   },
   "language": {
     "zh": "简体中文",

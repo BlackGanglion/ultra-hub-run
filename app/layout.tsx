@@ -5,7 +5,7 @@ import zhMessages from '@/messages/zh.json';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'UltraHub - Trail Running Athletes Database',
+  title: 'Ultrahub - Trail Running Athletes Database',
   description:
     'ultrahub is the definitive database of elite trail runners from around the world. Find athlete profiles, social media links, race videos, and podcast interviews all in one place.',
   icons: {

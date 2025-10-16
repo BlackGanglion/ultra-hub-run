@@ -1,6 +1,11 @@
 {
+  "home": {
+    "title": "お気に入りのウルトラランナーを見つけよう",
+    "description": "Ultrahubは、世界中のエリートトレイルランナーの決定版データベースです。",
+    "descriptionDetail": "アスリートのプロフィール、ソーシャルメディアリンク、レース動画、ポッドキャストインタビューを一箇所で検索できます。"
+  },
   "footer": {
-    "copyright": "© {year} UltraHub · トレイルランニング選手データベース"
+    "copyright": "© {year} Ultrahub · トレイルランニング選手データベース"
   },
   "language": {
     "zh": "简体中文",

@@ -68,7 +68,7 @@ export default function RunnerList() {
             <div className="flex-shrink-0">
               <img
                 src="/common/logo.png"
-                alt="UltraHub Logo"
+                alt="Ultrahub Logo"
                 className="h-12 w-auto"
               />
             </div>

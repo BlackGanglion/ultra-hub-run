@@ -1,6 +1,11 @@
 {
+  "home": {
+    "title": "Finden Sie Ihren Lieblings-Ultraläufer",
+    "description": "Ultrahub ist die maßgebliche Datenbank für Elite-Trailrunner aus der ganzen Welt.",
+    "descriptionDetail": "Finden Sie Athletenprofile, Social-Media-Links, Rennvideos und Podcast-Interviews an einem Ort."
+  },
   "footer": {
-    "copyright": "© {year} UltraHub · Trail-Running-Athleten-Datenbank"
+    "copyright": "© {year} Ultrahub · Trail-Running-Athleten-Datenbank"
   },
   "language": {
     "zh": "简体中文",

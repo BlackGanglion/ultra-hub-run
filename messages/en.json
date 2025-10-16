@@ -1,6 +1,11 @@
 {
+  "home": {
+    "title": "Find Your Favorite Ultra Runner",
+    "description": "Ultrahub is the definitive database of elite trail runners from around the world.",
+    "descriptionDetail": "Find athlete profiles, social media links, race videos, and podcast interviews all in one place."
+  },
   "footer": {
-    "copyright": "© {year} UltraHub · Trail Running Athletes Database"
+    "copyright": "© {year} Ultrahub · Trail Running Athletes Database"
   },
   "language": {
     "zh": "简体中文",

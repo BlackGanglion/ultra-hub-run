@@ -1,6 +1,6 @@
 const LOCALE_STORAGE_KEY = 'preferred-locale';
 
-export const supportedLocales = ['zh', 'en', 'de', 'fr', 'ja', 'ko', 'es', 'ru'] as const;
+export const supportedLocales = ['zh', 'zh-TW', 'en', 'es', 'pt', 'fr', 'de', 'ja', 'ko', 'ru'] as const;
 export type SupportedLocale = (typeof supportedLocales)[number];
 export const defaultLocale: SupportedLocale = 'zh';
 
@@ -17,7 +17,20 @@ export function detectBrowserLocale(): SupportedLocale {
 
   // 尝试匹配完整的语言代码（如 zh-CN）或简化的语言代码（如 zh）
   for (const locale of browserLocales) {
-    const simplifiedLocale = locale.split('-')[0].toLowerCase();
+    const normalizedLocale = locale.toLowerCase();
+
+    // 特殊处理繁体中文
+    if (normalizedLocale.startsWith('zh-tw') || normalizedLocale.startsWith('zh-hant') || normalizedLocale.startsWith('zh-hk') || normalizedLocale.startsWith('zh-mo')) {
+      return 'zh-TW';
+    }
+
+    // 尝试完整匹配
+    if (supportedLocales.includes(normalizedLocale as SupportedLocale)) {
+      return normalizedLocale as SupportedLocale;
+    }
+
+    // 尝试匹配简化的语言代码
+    const simplifiedLocale = normalizedLocale.split('-')[0];
     if (supportedLocales.includes(simplifiedLocale as SupportedLocale)) {
       return simplifiedLocale as SupportedLocale;
     }

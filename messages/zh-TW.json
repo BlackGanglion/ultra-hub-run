@@ -1,0 +1,17 @@
+{
+  "footer": {
+    "copyright": "© {year} UltraHub · 越野跑運動員數據庫"
+  },
+  "language": {
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  }
+}

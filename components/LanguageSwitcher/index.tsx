@@ -12,14 +12,16 @@ import { ChevronDown, Check } from 'lucide-react';
 import { SupportedLocale } from '@/utils/locale';
 
 const locales = [
-  { code: 'zh' as SupportedLocale, flag: '🇨🇳' },
-  { code: 'en' as SupportedLocale, flag: '🇬🇧' },
-  { code: 'de' as SupportedLocale, flag: '🇩🇪' },
-  { code: 'fr' as SupportedLocale, flag: '🇫🇷' },
-  { code: 'ja' as SupportedLocale, flag: '🇯🇵' },
-  { code: 'ko' as SupportedLocale, flag: '🇰🇷' },
-  { code: 'es' as SupportedLocale, flag: '🇪🇸' },
-  { code: 'ru' as SupportedLocale, flag: '🇷🇺' },
+  { code: 'zh' as SupportedLocale },
+  { code: 'zh-TW' as SupportedLocale },
+  { code: 'en' as SupportedLocale },
+  { code: 'es' as SupportedLocale },
+  { code: 'pt' as SupportedLocale },
+  { code: 'fr' as SupportedLocale },
+  { code: 'de' as SupportedLocale },
+  { code: 'ja' as SupportedLocale },
+  { code: 'ko' as SupportedLocale },
+  { code: 'ru' as SupportedLocale },
 ] as const;
 
 export default function LanguageSwitcher() {
@@ -46,7 +48,6 @@ export default function LanguageSwitcher() {
     <Listbox value={locale as SupportedLocale} onChange={changeLocale} disabled={isChanging}>
       <div className="relative">
         <ListboxButton className="relative w-full px-2 py-1.5 rounded-md bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 text-gray-900 dark:text-white text-sm transition-all disabled:opacity-50 cursor-pointer border border-gray-300 hover:border-gray-400 dark:border-white/10 dark:hover:border-white/20 flex items-center gap-1.5 min-w-[90px] backdrop-blur-sm">
-          <span className="text-base leading-none">{currentLocale.flag}</span>
           <span className="flex-1 text-left truncate text-xs font-medium">{t(locale)}</span>
           <ChevronDown
             className={`w-3 h-3 transition-all ${isChanging ? 'opacity-50 animate-pulse' : 'opacity-70'}`}
@@ -66,7 +67,6 @@ export default function LanguageSwitcher() {
             >
               {({ selected }) => (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base leading-none">{loc.flag}</span>
                   <span
                     className={`flex-1 truncate text-xs transition-all ${
                       selected ? 'font-semibold text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400 font-medium'

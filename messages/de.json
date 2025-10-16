@@ -3,14 +3,16 @@
     "copyright": "© {year} UltraHub · Trail-Running-Athleten-Datenbank"
   },
   "language": {
-    "zh": "中文",
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
     "en": "English",
     "de": "Deutsch",
     "fr": "Français",
     "ja": "日本語",
     "ko": "한국어",
     "es": "Español",
-    "ru": "Русский"
+    "ru": "Русский",
+    "pt": "Português"
   }
 }
 

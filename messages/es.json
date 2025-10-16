@@ -1,0 +1,15 @@
+{
+  "footer": {
+    "copyright": "© {year} UltraHub · Base de datos de atletas de trail running"
+  },
+  "language": {
+    "zh": "中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский"
+  }
+}

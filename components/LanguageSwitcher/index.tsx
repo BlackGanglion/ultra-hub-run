@@ -16,6 +16,10 @@ const locales = [
   { code: 'en' as SupportedLocale, flag: '🇬🇧' },
   { code: 'de' as SupportedLocale, flag: '🇩🇪' },
   { code: 'fr' as SupportedLocale, flag: '🇫🇷' },
+  { code: 'ja' as SupportedLocale, flag: '🇯🇵' },
+  { code: 'ko' as SupportedLocale, flag: '🇰🇷' },
+  { code: 'es' as SupportedLocale, flag: '🇪🇸' },
+  { code: 'ru' as SupportedLocale, flag: '🇷🇺' },
 ] as const;
 
 export default function LanguageSwitcher() {

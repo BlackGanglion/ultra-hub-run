@@ -1,6 +1,6 @@
 const LOCALE_STORAGE_KEY = 'preferred-locale';
 
-export const supportedLocales = ['zh', 'en', 'de', 'fr'] as const;
+export const supportedLocales = ['zh', 'en', 'de', 'fr', 'ja', 'ko', 'es', 'ru'] as const;
 export type SupportedLocale = (typeof supportedLocales)[number];
 export const defaultLocale: SupportedLocale = 'zh';
 

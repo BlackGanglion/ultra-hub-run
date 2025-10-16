@@ -1,0 +1,15 @@
+{
+  "footer": {
+    "copyright": "© {year} UltraHub · 트레일 러닝 선수 데이터베이스"
+  },
+  "language": {
+    "zh": "中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский"
+  }
+}

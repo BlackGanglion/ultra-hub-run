@@ -1,22 +1,16 @@
 {
-  "common": {
-    "appName": "UltraHub",
-    "tagline": "越野跑运动员数据库"
-  },
-  "header": {
-    "home": "首页",
-    "runners": "运动员",
-    "about": "关于"
-  },
   "footer": {
     "copyright": "© {year} UltraHub · 越野跑运动员数据库"
   },
   "language": {
-    "switchTo": "切换语言",
     "zh": "中文",
     "en": "English",
     "de": "Deutsch",
-    "fr": "Français"
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский"
   }
 }
 

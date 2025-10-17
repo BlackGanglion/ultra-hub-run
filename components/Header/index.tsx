@@ -2,8 +2,8 @@
 
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
-import LanguageSwitcher from '@/components/LanguageSwitcher';
-import { ThemeToggle } from '@/components/Theme/ThemeToggle';
+import LanguageSwitcher from '@/components/languageSwitcher';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 export default function IndexHeader() {
   const [mounted, setMounted] = useState(false);
@@ -20,7 +20,7 @@ export default function IndexHeader() {
 
   return (
     <header className="sticky top-0 pointer-events-auto left-0 right-0 z-[50] w-full">
-      <div className="flex h-14 w-full flex-row items-center justify-between px-12">
+      <div className="flex h-14 w-full flex-row items-center justify-between">
         <img src={logoSrc} alt="Ultrahub Logo" className="h-8" />
         <div className="flex items-center gap-2">
           <ThemeToggle />

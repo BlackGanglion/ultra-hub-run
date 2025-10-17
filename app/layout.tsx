@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import LocaleProvider from '@/components/Provider/LocaleProvider';
-import { ThemeProvider } from '@/components/Provider/ThemeProvider';
+import LocaleProvider from '@/components/provider/LocaleProvider';
+import { ThemeProvider } from '@/components/provider/ThemeProvider';
 import zhMessages from '@/messages/zh.json';
 import './globals.css';
 
@@ -21,15 +21,17 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning>
       <body>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          storageKey="ultrahub-theme"
-          disableTransitionOnChange={false}
-        >
-          <LocaleProvider messages={zhMessages}>{children}</LocaleProvider>
-        </ThemeProvider>
+        <div className="mx-auto w-full px-2 md:px-12">
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            storageKey="ultrahub-theme"
+            disableTransitionOnChange={false}
+          >
+            <LocaleProvider messages={zhMessages}>{children}</LocaleProvider>
+          </ThemeProvider>
+        </div>
       </body>
     </html>
   );

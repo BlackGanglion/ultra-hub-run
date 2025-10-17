@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import IndexHeader from '@/components/header';
 import IndexFooter from '@/components/footer';
+import SearchBox from '@/components/search';
 
 export default function IndexPage() {
   const t = useTranslations('home');
@@ -17,7 +18,7 @@ export default function IndexPage() {
             <h1 className="mb-4 font-sans-title text-3xl font-bold md:mb-6 md:text-5xl lg:text-[56px] flex items-center px-2">
               {t('title')}
             </h1>
-            <p className="hidden md:block mx-auto mb-8 max-w-3xl font-sans-title text-base text-secondary-fg md:mb-10 md:max-w-4xl md:text-lg lg:text-xl px-6 lg:px-8">
+            <p className="hidden md:block mx-auto max-w-3xl font-sans-title text-base text-secondary-fg md:max-w-4xl md:text-lg lg:text-xl px-6 lg:px-8">
               {t('description')} <br />
               {t('descriptionDetail')}
             </p>
@@ -25,6 +26,7 @@ export default function IndexPage() {
         </div>
 
         {/** 搜索框 */}
+        <SearchBox onSearch={(query) => console.log('搜索:', query)} />
 
         {/** 运动员列表 */}
       </div>

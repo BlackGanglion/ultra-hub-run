@@ -4,6 +4,10 @@
     "description": "Ultrahub 是全球精英越野跑運動員的權威數據庫。",
     "descriptionDetail": "在這裡查找運動員信息、社媒鏈接、比賽視頻和播客訪談。"
   },
+  "search": {
+    "placeholder": "搜尋運動員姓名...",
+    "clear": "清空搜尋"
+  },
   "footer": {
     "copyright": "© {year} Ultrahub · 越野跑運動員數據庫"
   },

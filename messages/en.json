@@ -4,6 +4,10 @@
     "description": "Ultrahub is the definitive database of elite trail runners from around the world.",
     "descriptionDetail": "Find athlete profiles, social media links, race videos, and podcast interviews all in one place."
   },
+  "search": {
+    "placeholder": "Search athlete names...",
+    "clear": "Clear search"
+  },
   "footer": {
     "copyright": "© {year} Ultrahub · Trail Running Athletes Database"
   },

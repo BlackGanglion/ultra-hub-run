@@ -44,4 +44,19 @@ export const sponsorList: Record<string, { official: string; dark: string; light
     dark: '/sponsor/asics/asics-dark.svg',
     light: '/sponsor/asics/asics-light.svg',
   },
+  'Suunto': {
+    official: 'https://www.suunto.com',
+    dark: '/sponsor/Suunto/Suunto-dark.svg',
+    light: '/sponsor/Suunto/Suunto-light.svg',
+  },
+  'Garmin': {
+    official: 'https://www.garmin.com',
+    dark: '/sponsor/Garmin/Garmin-dark.svg',
+    light: '/sponsor/Garmin/Garmin-light.svg',
+  },
+  'The North Face': {
+    official: 'https://www.thenorthface.com',
+    dark: '/sponsor/TNF/TNF-dark.svg',
+    light: '/sponsor/TNF/TNF-light.svg',
+  },
 }

@@ -202,6 +202,13 @@ export default function RunnerList() {
                           <CountryFlag countryName={runner.nationality} />
                         </div>
                       </div>
+
+                      {/* Discover More Button */}
+                      <div className="flex-shrink-0">
+                        <button className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap">
+                          Discover More
+                        </button>
+                      </div>
                     </div>
 
                     {/* Desktop Layout - Vertical */}
@@ -234,7 +241,7 @@ export default function RunnerList() {
                       </div>
 
                       {/* Discover More Button */}
-                      <button className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-2 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide">
+                      <button className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide">
                         Discover More
                       </button>
                     </div>

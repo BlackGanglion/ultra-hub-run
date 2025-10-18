@@ -16,7 +16,7 @@ export const runnerList = [
     weibo_url: null,
     vedio_urls: [],
     postcard_urls: [],
-    sponsors: ['Hoka', 'Whahoo'],
+    sponsors: ['Hoka', 'Wahoo'],
   },
   {
     id: 2,
@@ -117,4 +117,24 @@ export const runnerList = [
     postcard_urls: [],
     sponsors: ['Adidas Terrex'],
   },
+  {
+    id: 7,
+    name: 'Tom Evans',
+    gender: 'Men',
+    nationality: 'United Kingdom',
+    itra_url: 'https://itra.run/RunnerSpace/EVANS.Thomas/1410311',
+    utmb_url: 'https://utmb.world/en/runner/1410311.tom.evans',
+    strava_url: 'https://www.strava.com/pros/26891889',
+    x_url: 'https://x.com/TomEvansUltra',
+    instagram_url: 'https://www.instagram.com/tomevansultra',
+    facebook_url: null,
+    tiktok_url: null,
+    wikipedia_url: 'https://en.wikipedia.org/wiki/Tom_Evans_(runner)',
+    linkedin_url: null,
+    website_url: null,
+    weibo_url: null,
+    vedio_urls: [],
+    postcard_urls: [],
+    sponsors: ['asics', 'RedBull'],
+  }
 ];

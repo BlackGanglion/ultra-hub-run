@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { runnerList as runners } from '@database/runner';
@@ -29,7 +30,11 @@ function CountryFlag({ countryName, size = 'sm' }: { countryName: string; size?:
   return <FlagComponent className={`${sizeClasses} rounded-sm`} title={countryName} />;
 }
 
-export default function RunnerList() {
+interface RunnerListProps {
+  onGroupChange?: (groupBy: GroupByType, groupKeys: string[]) => void;
+}
+
+export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
   const { resolvedTheme } = useTheme();
   const [searchTerm, setSearchTerm] = useState('');
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
@@ -81,6 +86,14 @@ export default function RunnerList() {
 
     return sortedGroups;
   }, [filteredRunners, groupBy]);
+
+  // 通知父组件分组变化
+  useEffect(() => {
+    if (onGroupChange) {
+      const groupKeys = Object.keys(groupedRunners);
+      onGroupChange(groupBy, groupKeys);
+    }
+  }, [groupBy, groupedRunners, onGroupChange]);
 
   return (
     <div className="w-full py-4 sm:py-12">
@@ -150,7 +163,8 @@ export default function RunnerList() {
         {Object.entries(groupedRunners).map(([groupKey, runners]) => (
           <div
             key={groupKey}
-            className="flex items-start gap-6 mb-4 border-b border-[var(--border)]/30 pb-4"
+            id={`group-${groupKey}`}
+            className="flex items-start gap-6 mb-4 border-b border-[var(--border)]/30 pb-4 scroll-mt-20"
           >
             {/* Group Letter or Flag */}
             <div className={`flex-shrink-0 flex items-center justify-center ${groupBy === 'sponsor' ? 'w-16 sm:w-32' : 'w-12'}`}>
@@ -205,9 +219,12 @@ export default function RunnerList() {
 
                       {/* Discover More Button */}
                       <div className="flex-shrink-0">
-                        <button className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap">
+                        <Link
+                          href={`/runner/${runner.id}`}
+                          className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
+                        >
                           Discover More
-                        </button>
+                        </Link>
                       </div>
                     </div>
 
@@ -241,9 +258,12 @@ export default function RunnerList() {
                       </div>
 
                       {/* Discover More Button */}
-                      <button className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide">
+                      <Link
+                        href={`/runner/${runner.id}`}
+                        className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide"
+                      >
                         Discover More
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 ))}

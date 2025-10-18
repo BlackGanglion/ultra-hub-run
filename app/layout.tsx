@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import LocaleProvider from '@/components/provider/LocaleProvider';
 import { ThemeProvider } from '@/components/provider/ThemeProvider';
 import zhMessages from '@/messages/zh.json';
+import IndexFooter from '@/components/footer';
+import IndexHeader from '@/components/header';
+
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -19,6 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+
     <html suppressHydrationWarning>
       <body>
         <div className="mx-auto w-full px-4 md:px-12">
@@ -29,10 +33,16 @@ export default function RootLayout({
             storageKey="ultrahub-theme"
             disableTransitionOnChange={false}
           >
-            <LocaleProvider messages={zhMessages}>{children}</LocaleProvider>
-          </ThemeProvider>
+            <LocaleProvider messages={zhMessages}>
+              <main className="flex flex-col min-h-screen overflow-x-clip">
+                <IndexHeader />
+                {children}
+                <IndexFooter />
+              </main>
+            </LocaleProvider>
+          </ThemeProvider >
         </div>
       </body>
-    </html>
+    </html >
   );
 }

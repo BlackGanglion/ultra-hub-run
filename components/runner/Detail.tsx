@@ -1,3 +1,3 @@
-export default function RunnerDetail() {
-  return <div>RunnerDetail</div>;
+export default function RunnerDetail(props: { id: string }) {
+  return <div>RunnerDetail {props.id}</div>;
 }

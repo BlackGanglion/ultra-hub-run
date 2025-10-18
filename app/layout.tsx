@@ -21,7 +21,7 @@ export default function RootLayout({
   return (
     <html suppressHydrationWarning>
       <body>
-        <div className="mx-auto w-full px-2 md:px-12">
+        <div className="mx-auto w-full px-4 md:px-12">
           <ThemeProvider
             attribute="class"
             defaultTheme="system"

@@ -2,22 +2,14 @@
 
 import { NextIntlClientProvider } from 'next-intl';
 import { ReactNode, useEffect, useState } from 'react';
-import {
-  getCurrentLocale,
-  saveLocale,
-  SupportedLocale,
-  defaultLocale,
-} from '@/utils/locale';
+import { getCurrentLocale, saveLocale, SupportedLocale, defaultLocale } from '@/utils/locale';
 
 interface LocaleProviderProps {
   children: ReactNode;
   messages: Record<string, any>;
 }
 
-export default function LocaleProvider({
-  children,
-  messages,
-}: LocaleProviderProps) {
+export default function LocaleProvider({ children, messages }: LocaleProviderProps) {
   const [locale, setLocale] = useState<SupportedLocale>(defaultLocale);
   const [currentMessages, setCurrentMessages] = useState(messages);
   const [isLoading, setIsLoading] = useState(true);

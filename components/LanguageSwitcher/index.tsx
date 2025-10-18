@@ -2,12 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useState } from 'react';
-import {
-  Listbox,
-  ListboxButton,
-  ListboxOptions,
-  ListboxOption,
-} from '@headlessui/react';
+import { Listbox, ListboxButton, ListboxOptions, ListboxOption } from '@headlessui/react';
 import { ChevronDown, Check } from 'lucide-react';
 import { SupportedLocale } from '@/utils/locale';
 
@@ -69,13 +64,18 @@ export default function LanguageSwitcher() {
                 <div className="flex items-center gap-1.5">
                   <span
                     className={`flex-1 truncate text-xs transition-all ${
-                      selected ? 'font-semibold text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400 font-medium'
+                      selected
+                        ? 'font-semibold text-gray-900 dark:text-white'
+                        : 'text-gray-600 dark:text-gray-400 font-medium'
                     }`}
                   >
                     {t(loc.code)}
                   </span>
                   {selected && (
-                    <Check className="w-3 h-3 text-blue-500 dark:text-blue-400" aria-hidden="true" />
+                    <Check
+                      className="w-3 h-3 text-blue-500 dark:text-blue-400"
+                      aria-hidden="true"
+                    />
                   )}
                 </div>
               )}
@@ -86,4 +86,3 @@ export default function LanguageSwitcher() {
     </Listbox>
   );
 }
-

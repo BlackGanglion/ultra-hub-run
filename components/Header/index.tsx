@@ -14,9 +14,8 @@ export default function IndexHeader() {
     setMounted(true);
   }, []);
 
-  const logoSrc = mounted && resolvedTheme === 'dark' 
-    ? '/common/logo-dark.png' 
-    : '/common/logo-light.png';
+  const logoSrc =
+    mounted && resolvedTheme === 'dark' ? '/common/logo-dark.png' : '/common/logo-light.png';
 
   return (
     <header className="sticky top-0 pointer-events-auto left-0 right-0 z-[50] w-full">

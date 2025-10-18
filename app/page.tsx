@@ -14,7 +14,7 @@ export default function IndexPage() {
       <IndexHeader />
       <div className="flex-grow">
         {/** 题头 */}
-        <div className="relative mx-auto w-full pb-6 pt-6 md:pb-0 md:pt-10 lg:pt-[42px]">
+        <div className="mx-auto w-full pb-6 pt-6 md:pb-0 md:pt-10 lg:pt-[42px]">
           <div className="mx-auto flex max-w-7xl flex-col items-center text-center md:mb-8 lg:mb-12">
             <h1 className="font-sans-title text-3xl font-bold md:mb-6 md:text-5xl lg:text-[56px] flex items-center px-2">
               {t('title')}
@@ -35,5 +35,4 @@ export default function IndexPage() {
       <IndexFooter />
     </main>
   );
-  
 }

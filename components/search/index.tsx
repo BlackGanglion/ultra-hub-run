@@ -31,7 +31,7 @@ export default function SearchBox({ onSearch }: SearchBoxProps) {
   };
 
   return (
-    <div className="relative w-full max-w-3xl mx-auto px-4 md:px-0">
+    <div className="w-full max-w-3xl mx-auto px-4 md:px-0">
       <div
         className={`
             relative flex items-center

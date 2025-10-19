@@ -102,3 +102,25 @@ export function getCurrentLocale(): SupportedLocale {
 
   return detectBrowserLocale();
 }
+
+/**
+ * 获取本地化的运动员名称
+ * @param runner 运动员对象
+ * @param locale 当前语言
+ * @returns 本地化的名称,如果没有对应语言的名称则返回默认名称
+ */
+export function getLocalizedRunnerName(
+  runner: { name: string; [key: string]: any },
+  locale: string
+): string {
+  // 构建语言键，例如 "name:zh"
+  const localeKey = `name:${locale}`;
+
+  // 如果存在对应语言的名称且不为 null，则返回该名称
+  if (runner[localeKey] && runner[localeKey] !== null) {
+    return runner[localeKey];
+  }
+
+  // 否则返回默认名称
+  return runner.name;
+}

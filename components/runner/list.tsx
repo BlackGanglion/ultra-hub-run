@@ -4,12 +4,13 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { runnerList as runners } from '@database/runner';
 import { sponsorList as sponsors } from '@database/sponsor';
 // import { runnerListTest } from '@database/runner.test';
-import type { Runner, GroupByType, GroupedRunners } from '@/types/runner';
+import type { GroupByType, GroupedRunners } from '@/types/runner';
 import { getCountryCode } from '@/utils/countryCode';
+import { getLocalizedRunnerName } from '@/utils/locale';
 import * as flags from 'country-flag-icons/react/3x2';
 
 // 国旗组件
@@ -38,21 +39,14 @@ interface RunnerListProps {
 export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
   const { resolvedTheme } = useTheme();
   const t = useTranslations('runner');
-  const [searchTerm, setSearchTerm] = useState('');
+  const locale = useLocale();
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
-
-  // 搜索过滤
-  const filteredRunners = useMemo(() => {
-    if (!searchTerm) return runners;
-    const term = searchTerm.toLowerCase();
-    return runners.filter((runner) => runner.name.toLowerCase().includes(term));
-  }, [searchTerm]);
 
   // 分组逻辑
   const groupedRunners = useMemo(() => {
     const groups: GroupedRunners = {};
 
-    filteredRunners.forEach((runner) => {
+    runners.forEach((runner) => {
       let key = '';
 
       switch (groupBy) {
@@ -87,7 +81,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
       });
 
     return sortedGroups;
-  }, [filteredRunners, groupBy]);
+  }, [groupBy]);
 
   // 通知父组件分组变化
   useEffect(() => {
@@ -193,7 +187,9 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
             {/* Runners Wrap Layout */}
             <div className="flex-1">
               <div className="flex flex-col gap-3 sm:grid sm:grid-cols-[repeat(auto-fill,240px)] sm:justify-between sm:gap-6">
-                {runners.map((runner) => (
+                {runners.map((runner) => {
+                  const localizedName = getLocalizedRunnerName(runner, locale);
+                  return (
                   <div
                     key={runner.id}
                     className="group transition-transform duration-300 cursor-pointer"
@@ -212,7 +208,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                       {/* Name and Flag */}
                       <div className="flex-1 min-w-0">
                         <h3 className="font-bold text-base text-[var(--foreground)] truncate">
-                          {runner.name}
+                          {localizedName}
                         </h3>
                         <div className="flex items-center gap-2 mt-1">
                           <CountryFlag countryName={runner.nationality} />
@@ -245,14 +241,14 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                       <div className="flex items-center justify-between mb-1">
                         <h3
                           className={`font-bold text-[var(--foreground)] flex-1 ${
-                            runner.name.length > 18
+                            localizedName.length > 18
                               ? 'text-sm'
-                              : runner.name.length > 15
+                              : localizedName.length > 15
                                 ? 'text-base'
                                 : 'text-lg'
                           }`}
                         >
-                          {runner.name}
+                          {localizedName}
                         </h3>
                         <div className="flex-shrink-0 ml-2">
                           <CountryFlag countryName={runner.nationality} />
@@ -268,7 +264,8 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                       </Link>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -1,4 +1,6 @@
-export const runnerList = [
+import type { Runner } from '@/types/runner';
+
+export const runnerList: Runner[] = [
   {
     id: 'jim.walmsley',
     name: 'Jim Walmsley',
@@ -12,6 +14,7 @@ export const runnerList = [
     facebook_url: null,
     tiktok_url: null,
     wikipedia_url: 'https://en.wikipedia.org/wiki/Jim_Walmsley',
+    linkedin_url: null,
     website_url: null,
     weibo_url: null,
     vedio_urls: [],
@@ -31,6 +34,7 @@ export const runnerList = [
     facebook_url: 'https://www.facebook.com/profile.php?id=100050204421901',
     tiktok_url: 'https://www.tiktok.com/@remi_bonnet',
     wikipedia_url: 'https://en.wikipedia.org/wiki/R%C3%A9mi_Bonnet',
+    linkedin_url: null,
     website_url: null,
     weibo_url: null,
     vedio_urls: [],
@@ -140,6 +144,7 @@ export const runnerList = [
   {
     id: 'miao.yao',
     name: 'Miao Yao',
+    'name:zh': '姚妙',
     gender: 'Women',
     nationality: 'China',
     itra_url: 'https://itra.run/RunnerSpace/YAO.Miao/1163671',
@@ -180,6 +185,7 @@ export const runnerList = [
   {
     id: 'fuzhao.xiang',
     name: 'Fuzhao XIANG',
+    'name:zh': '向付召',
     gender : 'Women',
     nationality: 'China',
     itra_url: 'https://itra.run/RunnerSpace/XIANG.Fuzhao/989977',

@@ -1,6 +1,6 @@
 export const runnerList = [
   {
-    id: 1,
+    id: 'jim.walmsley',
     name: 'Jim Walmsley',
     gender: 'Men',
     nationality: 'United States of america',
@@ -19,7 +19,7 @@ export const runnerList = [
     sponsors: ['Hoka', 'Wahoo'],
   },
   {
-    id: 2,
+    id: 'remi.bonnet',
     name: 'Remi BONNET',
     gender: 'Men',
     nationality: 'Switzerland',
@@ -38,7 +38,7 @@ export const runnerList = [
     sponsors: ['RedBull', 'Salomon'],
   },
   {
-    id: 3,
+    id: 'kilian.jornet',
     name: 'Kilian Jornet',
     gender: 'Men',
     nationality: 'Spain',
@@ -58,7 +58,7 @@ export const runnerList = [
     sponsors: ['NNormal', 'COROS'],
   },
   {
-    id: 4,
+    id: 'courtney.dauwalter',
     name: 'Courtney DAUWALTER',
     gender: 'Women',
     nationality: 'United States of america',
@@ -78,7 +78,7 @@ export const runnerList = [
     sponsors: ['Salomon'],
   },
   {
-    id: 5,
+    id: 'katie.schide',
     name: 'Katie SCHIDE',
     gender: 'Women',
     nationality: 'United States of america',
@@ -98,7 +98,7 @@ export const runnerList = [
     sponsors: ['On', 'Garmin'],
   },
   {
-    id: 6,
+    id: 'ruth.croft',
     name: 'Ruth CROFT',
     gender: 'Women',
     nationality: 'New Zealand',
@@ -118,7 +118,7 @@ export const runnerList = [
     sponsors: ['Adidas Terrex'],
   },
   {
-    id: 7,
+    id: 'tom.evans',
     name: 'Tom Evans',
     gender: 'Men',
     nationality: 'United Kingdom',
@@ -138,7 +138,7 @@ export const runnerList = [
     sponsors: ['asics', 'RedBull'],
   },
   {
-    id: 8,
+    id: 'miao.yao',
     name: 'Miao Yao',
     gender: 'Women',
     nationality: 'China',
@@ -158,7 +158,7 @@ export const runnerList = [
     sponsors: ['Salomon', 'Suunto'],
   },
   {
-    id: 9,
+    id: 'francois.dhaene',
     name: 'François D\'Haene',
     gender: 'Men',
     nationality: 'France',
@@ -178,7 +178,7 @@ export const runnerList = [
     sponsors: ['Salomon'],
   },
   {
-    id: 10,
+    id: 'fuzhao.xiang',
     name: 'Fuzhao XIANG',
     gender : 'Women',
     nationality: 'China',
@@ -198,7 +198,7 @@ export const runnerList = [
     sponsors: ['Hoka', 'Garmin'],
   },
   {
-    id: 11,
+    id: 'jonathan.albon',
     name: 'Jonathan Albon',
     gender: 'Men',
     nationality: 'United Kingdom',

@@ -1,5 +1,5 @@
 export interface Runner {
-  id: number;
+  id: string; // URL-friendly identifier like 'jim.walmsley'
   name: string;
   gender: 'Men' | 'Women';
   nationality: string;

@@ -8,9 +8,9 @@ import IndexHeader from '@/components/header';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ultrahub - Trail Running Athletes Database',
+  title: 'Ultrahub - Trail Running Elites Database',
   description:
-    'ultrahub is the definitive database of elite trail runners from around the world. Find athlete profiles, social media links, race videos, and podcast interviews all in one place.',
+    'Ultrahub is the definitive database of trail running elites from around the world. Find elite profiles, social media links, race videos, and podcast interviews all in one place.',
   icons: {
     icon: '/common/favicon.ico',
   },

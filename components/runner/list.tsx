@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useTranslations } from 'next-intl';
 import { runnerList as runners } from '@database/runner';
 import { sponsorList as sponsors } from '@database/sponsor';
 // import { runnerListTest } from '@database/runner.test';
@@ -36,6 +37,7 @@ interface RunnerListProps {
 
 export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
   const { resolvedTheme } = useTheme();
+  const t = useTranslations('runner');
   const [searchTerm, setSearchTerm] = useState('');
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
 
@@ -223,7 +225,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                           href={`/runner/${runner.id}`}
                           className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
                         >
-                          Discover More
+                          {t('discoverMore')}
                         </Link>
                       </div>
                     </div>
@@ -262,7 +264,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                         href={`/runner/${runner.id}`}
                         className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide"
                       >
-                        Discover More
+                        {t('discoverMore')}
                       </Link>
                     </div>
                   </div>

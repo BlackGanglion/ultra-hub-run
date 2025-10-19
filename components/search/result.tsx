@@ -25,7 +25,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
 
   if (searchResults.length === 0) {
     return (
-      <div className="w-full max-w-5xl mx-auto py-12 px-4">
+      <div className="w-full max-w-5xl mx-auto py-12 sm:px-4">
         <div className="text-center text-[var(--text-secondary)]">
           <p className="text-lg">No results found for &quot;{searchTerm}&quot;</p>
           <p className="text-sm mt-2">Try searching with a different name</p>
@@ -35,7 +35,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto py-8 px-4">
+    <div className="w-full max-w-5xl mx-auto py-8 sm:px-4">
       <div className="mb-6">
         <h2 className="text-xl font-semibold text-[var(--foreground)]">
           Found {searchResults.length} {searchResults.length === 1 ? 'elite' : 'elites'}

@@ -9,28 +9,8 @@ import { runnerList as runners } from '@database/runner';
 import { sponsorList as sponsors } from '@database/sponsor';
 // import { runnerListTest } from '@database/runner.test';
 import type { GroupByType, GroupedRunners } from '@/types/runner';
-import { getCountryCode } from '@/utils/countryCode';
 import { getLocalizedRunnerName } from '@/utils/locale';
-import * as flags from 'country-flag-icons/react/3x2';
-
-// 国旗组件
-function CountryFlag({ countryName, size = 'sm' }: { countryName: string; size?: 'sm' | 'lg' }) {
-  const countryCode = getCountryCode(countryName);
-
-  if (!countryCode) {
-    return null;
-  }
-
-  const FlagComponent = (flags as any)[countryCode];
-
-  if (!FlagComponent) {
-    return null;
-  }
-
-  const sizeClasses = size === 'lg' ? 'w-12 h-9' : 'w-5 h-4';
-
-  return <FlagComponent className={`${sizeClasses} rounded-sm`} title={countryName} />;
-}
+import CountryFlag from '@/components/common/CountryFlag';
 
 interface RunnerListProps {
   onGroupChange?: (groupBy: GroupByType, groupKeys: string[]) => void;

@@ -3,6 +3,7 @@
 import { useState, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import SearchBox from '@/components/search';
+import SearchResult from '@/components/search/result';
 import RunnerList from '@/components/runner/list';
 import AnchorNav from '@/components/anchor';
 import type { GroupByType } from '@/types/runner';
@@ -11,6 +12,7 @@ export default function IndexPage() {
   const t = useTranslations('home');
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
   const [groupKeys, setGroupKeys] = useState<string[]>([]);
+  const [searchTerm, setSearchTerm] = useState<string>('');
 
   const handleGroupChange = useCallback((newGroupBy: GroupByType, newGroupKeys: string[]) => {
     setGroupBy(newGroupBy);
@@ -33,13 +35,18 @@ export default function IndexPage() {
       </div>
 
       {/** 搜索框 */}
-      <SearchBox onSearch={(query) => console.log('搜索:', query)} />
+      <SearchBox onSearch={(query) => {
+        setSearchTerm(query);
+      }} />
+
+      {/** 搜索结果 */}
+      {searchTerm && <SearchResult searchTerm={searchTerm} />}
 
       {/** 运动员列表 */}
-      <RunnerList onGroupChange={handleGroupChange} />
+      {!searchTerm && <RunnerList onGroupChange={handleGroupChange} />}
 
       {/** 锚点导航条 */}
-      <AnchorNav groupBy={groupBy} groupKeys={groupKeys} />
+      {!searchTerm && <AnchorNav groupBy={groupBy} groupKeys={groupKeys} />}
     </div>
   );
 }

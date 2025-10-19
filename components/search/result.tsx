@@ -1,0 +1,115 @@
+'use client';
+
+import { useMemo } from 'react';
+import Link from 'next/link';
+import { useTheme } from 'next-themes';
+import { useTranslations, useLocale } from 'next-intl';
+import { runnerList as runners } from '@database/runner';
+import { sponsorList as sponsors } from '@database/sponsor';
+import { getLocalizedRunnerName } from '@/utils/locale';
+import { searchRunners } from '@/utils/search';
+import CountryFlag from '@/components/common/CountryFlag';
+
+interface SearchResultProps {
+  searchTerm: string;
+}
+
+export default function SearchResult({ searchTerm }: SearchResultProps) {
+  const { resolvedTheme } = useTheme();
+  const t = useTranslations('runner');
+  const locale = useLocale();
+
+  const searchResults = useMemo(() => {
+    return searchRunners(runners, searchTerm);
+  }, [searchTerm]);
+
+  if (searchResults.length === 0) {
+    return (
+      <div className="w-full max-w-5xl mx-auto py-12 px-4">
+        <div className="text-center text-[var(--text-secondary)]">
+          <p className="text-lg">No results found for &quot;{searchTerm}&quot;</p>
+          <p className="text-sm mt-2">Try searching with a different name</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full max-w-5xl mx-auto py-8 px-4">
+      <div className="mb-6">
+        <h2 className="text-xl font-semibold text-[var(--foreground)]">
+          Found {searchResults.length} {searchResults.length === 1 ? 'elite' : 'elites'}
+        </h2>
+      </div>
+
+      <div className="space-y-3">
+        {searchResults.map(({ runner }) => {
+          const localizedName = getLocalizedRunnerName(runner, locale);
+
+          return (
+            <div
+              key={runner.id}
+              className="flex items-center gap-4 p-3 sm:p-4 bg-[var(--card-bg)] rounded-lg border border-[var(--border)] hover:border-[var(--primary)] transition-all duration-300 hover:shadow-md"
+            >
+              <div className="flex-shrink-0">
+                <img
+                  src={`/runner/${runner.id}/avatar.jpg`}
+                  alt={localizedName}
+                  className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg"
+                />
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-2">
+                  <h3 className="font-bold text-base sm:text-lg text-[var(--foreground)] truncate">
+                    {localizedName}
+                  </h3>
+                  <div className="flex-shrink-0">
+                    <CountryFlag countryName={runner.nationality} />
+                  </div>
+                </div>
+
+                {runner.sponsors && runner.sponsors.length > 0 && (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {runner.sponsors.map((sponsor) => {
+                      const sponsorInfo = sponsors[sponsor];
+                      if (!sponsorInfo) return null;
+
+                      const logoSrc = resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light;
+
+                      return (
+                        <a
+                          key={sponsor}
+                          href={sponsorInfo.official}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <img
+                            src={logoSrc}
+                            alt={sponsor}
+                            className="h-5 sm:h-6 w-auto max-w-[60px] sm:max-w-[80px] object-contain opacity-70 hover:opacity-100 transition-opacity"
+                          />
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex-shrink-0">
+                <Link
+                  href={`/runner/${runner.id}`}
+                  className="text-[10px] sm:text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
+                >
+                  {t('discoverMore')}
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

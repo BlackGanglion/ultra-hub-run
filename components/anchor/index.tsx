@@ -4,32 +4,14 @@ import React, { useState, useEffect } from 'react';
 import { useTheme } from 'next-themes';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import type { GroupByType } from '@/types/runner';
-import { getCountryCode } from '@/utils/countryCode';
 import { sponsorList as sponsors } from '@database/sponsor';
-import * as flags from 'country-flag-icons/react/3x2';
+import CountryFlag from '@/components/common/CountryFlag';
 
 const STORAGE_KEY = 'anchor-nav-expanded';
 
 interface AnchorNavProps {
   groupBy: GroupByType;
   groupKeys: string[];
-}
-
-// 国旗组件
-function CountryFlag({ countryName }: { countryName: string }) {
-  const countryCode = getCountryCode(countryName);
-
-  if (!countryCode) {
-    return <span className="text-xs">{countryName.substring(0, 2)}</span>;
-  }
-
-  const FlagComponent = (flags as any)[countryCode];
-
-  if (!FlagComponent) {
-    return <span className="text-xs">{countryName.substring(0, 2)}</span>;
-  }
-
-  return <FlagComponent className="w-4 h-3 rounded-sm" title={countryName} />;
 }
 
 export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
@@ -66,7 +48,7 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
     }
 
     if (groupBy === 'country') {
-      return <CountryFlag countryName={key} />;
+      return <CountryFlag countryName={key} size="xs" showFallback />;
     }
 
     // 赞助商模式 - 显示 logo

@@ -6,7 +6,10 @@
   },
   "search": {
     "placeholder": "エリート名を検索...",
-    "clear": "検索をクリア"
+    "clear": "検索をクリア",
+    "noResults": "「{searchTerm}」の検索結果が見つかりません",
+    "tryDifferent": "別の名前で検索してください",
+    "foundResults": "{count}人のエリートが見つかりました"
   },
   "footer": {
     "copyright": "© {year} Ultrahub · トレイルランニングエリートデータベース"
@@ -29,5 +32,11 @@
     "es": "Español",
     "ru": "Русский",
     "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "ページが見つかりません",
+    "description": "お探しのページは存在しません。",
+    "backToHome": "ホームに戻る"
   }
 }

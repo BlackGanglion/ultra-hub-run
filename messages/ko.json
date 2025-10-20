@@ -6,7 +6,10 @@
   },
   "search": {
     "placeholder": "엘리트 이름 검색...",
-    "clear": "검색 지우기"
+    "clear": "검색 지우기",
+    "noResults": "\"{searchTerm}\"에 대한 결과를 찾을 수 없습니다",
+    "tryDifferent": "다른 이름으로 검색해 보세요",
+    "foundResults": "{count}명의 엘리트를 찾았습니다"
   },
   "footer": {
     "copyright": "© {year} Ultrahub · 트레일 러닝 엘리트 데이터베이스"
@@ -29,5 +32,11 @@
     "es": "Español",
     "ru": "Русский",
     "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "페이지를 찾을 수 없습니다",
+    "description": "찾으시는 페이지가 존재하지 않습니다.",
+    "backToHome": "홈으로 돌아가기"
   }
 }

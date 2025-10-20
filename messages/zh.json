@@ -6,7 +6,10 @@
   },
   "search": {
     "placeholder": "搜索精英姓名...",
-    "clear": "清空搜索"
+    "clear": "清空搜索",
+    "noResults": "未找到 {searchTerm} 的结果",
+    "tryDifferent": "尝试搜索其他名字",
+    "foundResults": "找到 {count} 位精英"
   },
   "footer": {
     "copyright": "© {year} Ultrahub · 越野跑精英数据库"
@@ -29,5 +32,11 @@
     "es": "Español",
     "ru": "Русский",
     "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "页面未找到",
+    "description": "您查找的页面不存在。",
+    "backToHome": "返回首页"
   }
 }

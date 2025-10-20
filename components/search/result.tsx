@@ -16,7 +16,8 @@ interface SearchResultProps {
 
 export default function SearchResult({ searchTerm }: SearchResultProps) {
   const { resolvedTheme } = useTheme();
-  const t = useTranslations('runner');
+  const tRunner = useTranslations('runner');
+  const tSearch = useTranslations('search');
   const locale = useLocale();
 
   const searchResults = useMemo(() => {
@@ -27,8 +28,8 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
     return (
       <div className="w-full max-w-5xl mx-auto py-12 sm:px-4">
         <div className="text-center text-[var(--text-secondary)]">
-          <p className="text-lg">No results found for &quot;{searchTerm}&quot;</p>
-          <p className="text-sm mt-2">Try searching with a different name</p>
+          <p className="text-lg">{tSearch('noResults', { searchTerm })}</p>
+          <p className="text-sm mt-2">{tSearch('tryDifferent')}</p>
         </div>
       </div>
     );
@@ -38,7 +39,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
     <div className="w-full max-w-5xl mx-auto py-8 sm:px-4">
       <div className="mb-6">
         <h2 className="text-xl font-semibold text-[var(--foreground)]">
-          Found {searchResults.length} {searchResults.length === 1 ? 'elite' : 'elites'}
+          {tSearch('foundResults', { count: searchResults.length })}
         </h2>
       </div>
 
@@ -103,7 +104,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
                   href={`/runner/${runner.id}`}
                   className="text-[10px] sm:text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
                 >
-                  {t('discoverMore')}
+                  {tRunner('discoverMore')}
                 </Link>
               </div>
             </div>

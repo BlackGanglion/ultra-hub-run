@@ -6,7 +6,10 @@
   },
   "search": {
     "placeholder": "Pesquisar nomes de atletas de elite...",
-    "clear": "Limpar pesquisa"
+    "clear": "Limpar pesquisa",
+    "noResults": "Nenhum resultado encontrado para \"{searchTerm}\"",
+    "tryDifferent": "Tente pesquisar com um nome diferente",
+    "foundResults": "{count, plural, one {Encontrado} other {Encontrados}} {count} {count, plural, one {atleta de elite} other {atletas de elite}}"
   },
   "footer": {
     "copyright": "© {year} Ultrahub · Base de Dados de Atletas de Elite de Trail Running"
@@ -29,5 +32,11 @@
     "es": "Español",
     "ru": "Русский",
     "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "Página Não Encontrada",
+    "description": "A página que você está procurando não existe.",
+    "backToHome": "Voltar para o Início"
   }
 }

@@ -6,7 +6,10 @@
   },
   "search": {
     "placeholder": "Поиск имен элитных спортсменов...",
-    "clear": "Очистить поиск"
+    "clear": "Очистить поиск",
+    "noResults": "Результатов для \"{searchTerm}\" не найдено",
+    "tryDifferent": "Попробуйте поискать другое имя",
+    "foundResults": "{count, plural, one {Найден} few {Найдено} other {Найдено}} {count} {count, plural, one {элитный спортсмен} few {элитных спортсмена} other {элитных спортсменов}}"
   },
   "footer": {
     "copyright": "© {year} Ultrahub · База данных элитных трейлраннеров"
@@ -29,5 +32,11 @@
     "es": "Español",
     "ru": "Русский",
     "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "Страница Не Найдена",
+    "description": "Страница, которую вы ищете, не существует.",
+    "backToHome": "Вернуться на Главную"
   }
 }

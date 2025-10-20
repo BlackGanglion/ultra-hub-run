@@ -6,7 +6,10 @@
   },
   "search": {
     "placeholder": "Elite-Namen suchen...",
-    "clear": "Suche löschen"
+    "clear": "Suche löschen",
+    "noResults": "Keine Ergebnisse für \"{searchTerm}\" gefunden",
+    "tryDifferent": "Versuchen Sie es mit einem anderen Namen",
+    "foundResults": "{count} {count, plural, one {Elite} other {Eliten}} gefunden"
   },
   "footer": {
     "copyright": "© {year} Ultrahub · Trail-Running-Eliten-Datenbank"
@@ -29,5 +32,11 @@
     "es": "Español",
     "ru": "Русский",
     "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "Seite Nicht Gefunden",
+    "description": "Die Seite, die Sie suchen, existiert nicht.",
+    "backToHome": "Zurück zur Startseite"
   }
 }

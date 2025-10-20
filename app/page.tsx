@@ -27,7 +27,7 @@ export default function IndexPage() {
           <h1 className="font-sans-title text-3xl font-bold md:mb-6 md:text-5xl lg:text-[56px] flex items-center px-2">
             {t('title')}
           </h1>
-          <p className="hidden md:block mx-auto max-w-3xl font-sans-title text-base text-secondary-fg md:max-w-4xl md:text-lg lg:text-xl px-6 lg:px-8">
+          <p className="hidden md:block mx-auto font-sans-title text-base text-secondary-fg md:text-lg lg:text-xl px-6 lg:px-8">
             {t('description')} <br />
             {t('descriptionDetail')}
           </p>

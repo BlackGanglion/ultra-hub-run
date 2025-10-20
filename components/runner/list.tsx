@@ -72,7 +72,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
   }, [groupBy, groupedRunners, onGroupChange]);
 
   return (
-    <div className="w-full py-4 sm:py-12">
+    <div className="max-w-[1680px] mx-auto py-4 sm:py-12">
       {/* Sort By Section */}
       <div className="w-full mb-6 sm:mb-8">
         {/* 小屏显示下拉列表 */}

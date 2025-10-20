@@ -81,7 +81,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
             htmlFor="sort-select"
             className="text-sm font-semibold text-[var(--foreground)] whitespace-nowrap"
           >
-            Sort by:
+            {t('sortBy')}
           </label>
           <div className="relative max-w-[33.333%]">
             <select
@@ -90,9 +90,9 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
               onChange={(e) => setGroupBy(e.target.value as GroupByType)}
               className="w-full px-3 py-1.5 pr-8 rounded-lg bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20 text-sm transition-all duration-300 appearance-none cursor-pointer"
             >
-              <option value="alphabet">Name (A-Z)</option>
-              <option value="country">Country</option>
-              <option value="sponsor">Sponsor</option>
+              <option value="alphabet">{t('sortByAlphabet')}</option>
+              <option value="country">{t('sortByCountry')}</option>
+              <option value="sponsor">{t('sortBySponsor')}</option>
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--foreground)] pointer-events-none" />
           </div>
@@ -100,7 +100,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
 
         {/* 大屏显示按钮组 */}
         <div className="hidden sm:flex flex-wrap items-center justify-end gap-3">
-          <h2 className="text-lg font-semibold text-[var(--foreground)]">Sort by:</h2>
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">{t('sortBy')}</h2>
           <button
             onClick={() => setGroupBy('alphabet')}
             className={`px-4 py-2 rounded-lg font-medium text-sm transition-all cursor-pointer duration-300 ${
@@ -109,7 +109,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                 : 'bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]'
             }`}
           >
-            Name (A-Z)
+            {t('sortByAlphabet')}
           </button>
           <button
             onClick={() => setGroupBy('country')}
@@ -119,7 +119,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                 : 'bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]'
             }`}
           >
-            Country
+            {t('sortByCountry')}
           </button>
           <button
             onClick={() => setGroupBy('sponsor')}
@@ -129,7 +129,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                 : 'bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]'
             }`}
           >
-            Sponsor
+            {t('sortBySponsor')}
           </button>
         </div>
       </div>

@@ -12,7 +12,11 @@
     "copyright": "© {year} Ultrahub · База данных элитных трейлраннеров"
   },
   "runner": {
-    "discoverMore": "Узнать Больше"
+    "discoverMore": "Узнать Больше",
+    "sortBy": "Сортировать по:",
+    "sortByAlphabet": "Имя (A-Z)",
+    "sortByCountry": "Страна",
+    "sortBySponsor": "Спонсор"
   },
   "language": {
     "zh": "简体中文",

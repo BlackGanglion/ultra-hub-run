@@ -12,7 +12,11 @@
     "copyright": "© {year} Ultrahub · Trail-Running-Eliten-Datenbank"
   },
   "runner": {
-    "discoverMore": "Mehr Erfahren"
+    "discoverMore": "Mehr Erfahren",
+    "sortBy": "Sortieren nach:",
+    "sortByAlphabet": "Name (A-Z)",
+    "sortByCountry": "Land",
+    "sortBySponsor": "Sponsor"
   },
   "language": {
     "zh": "简体中文",

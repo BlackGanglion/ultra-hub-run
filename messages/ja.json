@@ -12,7 +12,11 @@
     "copyright": "© {year} Ultrahub · トレイルランニングエリートデータベース"
   },
   "runner": {
-    "discoverMore": "詳しく見る"
+    "discoverMore": "詳しく見る",
+    "sortBy": "並び替え:",
+    "sortByAlphabet": "名前 (A-Z)",
+    "sortByCountry": "国",
+    "sortBySponsor": "スポンサー"
   },
   "language": {
     "zh": "简体中文",

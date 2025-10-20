@@ -12,7 +12,11 @@
     "copyright": "© {year} Ultrahub · 트레일 러닝 엘리트 데이터베이스"
   },
   "runner": {
-    "discoverMore": "더 알아보기"
+    "discoverMore": "더 알아보기",
+    "sortBy": "정렬 기준:",
+    "sortByAlphabet": "이름 (A-Z)",
+    "sortByCountry": "국가",
+    "sortBySponsor": "스폰서"
   },
   "language": {
     "zh": "简体中文",

@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
@@ -153,9 +154,11 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                   rel="noopener noreferrer"
                   className="block"
                 >
-                  <img
+                  <Image
                     src={resolvedTheme === 'dark' ? sponsors[groupKey]?.dark : sponsors[groupKey]?.light}
                     alt={groupKey}
+                    width={112}
+                    height={112}
                     className="w-16 h-16 sm:w-28 sm:h-28 object-contain hover:opacity-80 transition-opacity cursor-pointer"
                   />
                 </a>
@@ -178,9 +181,11 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                     <div className="flex sm:hidden items-center gap-3">
                       {/* Avatar */}
                       <div className="w-16 h-16 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                        <img
+                        <Image
                           src={`/runner/${runner.id}/avatar.jpg`}
                           alt={runner.name}
+                          width={64}
+                          height={64}
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -210,9 +215,11 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                     <div className="hidden sm:block">
                       {/* Avatar */}
                       <div className="w-full aspect-square overflow-hidden bg-gray-100 mb-3">
-                        <img
+                        <Image
                           src={`/runner/${runner.id}/avatar.jpg`}
                           alt={runner.name}
+                          width={240}
+                          height={240}
                           className="w-full h-full object-cover transition-all duration-300"
                         />
                       </div>

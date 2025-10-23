@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import type { GroupByType } from '@/types/runner';
@@ -54,9 +55,11 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
     // 赞助商模式 - 显示 logo
     if (groupBy === 'sponsor' && sponsors[key]) {
       return (
-        <img
+        <Image
           src={resolvedTheme === 'dark' ? sponsors[key]?.dark : sponsors[key]?.light}
           alt={key}
+          width={40}
+          height={40}
           className="w-10 h-10 object-contain"
         />
       );

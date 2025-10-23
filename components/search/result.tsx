@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
 import { runnerList as runners } from '@database/runner';
@@ -26,7 +27,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
 
   if (searchResults.length === 0) {
     return (
-      <div className="w-full max-w-5xl mx-auto py-12 sm:px-4">
+      <div className="max-w-5xl mx-auto py-12 sm:px-4">
         <div className="text-center text-[var(--text-secondary)]">
           <p className="text-lg">{tSearch('noResults', { searchTerm })}</p>
           <p className="text-sm mt-2">{tSearch('tryDifferent')}</p>
@@ -36,7 +37,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto py-8 sm:px-4">
+    <div className="max-w-5xl mx-auto py-8 sm:px-4">
       <div className="mb-6">
         <h2 className="text-xl font-semibold text-[var(--foreground)]">
           {tSearch('foundResults', { count: searchResults.length })}
@@ -53,9 +54,11 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
               className="flex items-center gap-4 p-3 sm:p-4 bg-[var(--card-bg)] rounded-lg border border-[var(--border)] hover:border-[var(--primary)] transition-all duration-300 hover:shadow-md"
             >
               <div className="flex-shrink-0">
-                <img
+                <Image
                   src={`/runner/${runner.id}/avatar.jpg`}
                   alt={localizedName}
+                  width={80}
+                  height={80}
                   className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg"
                 />
               </div>
@@ -87,9 +90,11 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
                           className="block"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          <img
+                          <Image
                             src={logoSrc}
                             alt={sponsor}
+                            width={80}
+                            height={24}
                             className="h-5 sm:h-6 w-auto max-w-[60px] sm:max-w-[80px] object-contain opacity-70 hover:opacity-100 transition-opacity"
                           />
                         </a>

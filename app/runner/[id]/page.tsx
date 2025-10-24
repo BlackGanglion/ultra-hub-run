@@ -1,12 +1,12 @@
 import { notFound } from 'next/navigation';
 import RunnerDetail from '@/components/runner/detail';
-import { runnerList as runners } from '@database/runner';
+import { RunnerList } from '@database/runner';
 
 export default async function RunnerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
   // Check if runner exists
-  const runner = runners.find((r) => r.id === id);
+  const runner = RunnerList.find((r) => r.id === id);
   if (!runner) {
     notFound();
   }

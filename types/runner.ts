@@ -24,8 +24,8 @@ export interface Runner {
   linkedin_url: string | null;
   website_url: string | null;
   weibo_url: string | null;
-  vedio_urls: string[];
-  postcard_urls: string[];
+  promo_ids: string[];
+  postcard_ids: string[];
   sponsors: string[];
 }
 

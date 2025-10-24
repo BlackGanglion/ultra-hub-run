@@ -1,0 +1,26 @@
+import { PostcardList } from '@database/podcast';
+import VideoList from './VideoList';
+import EmptyState from './EmptyState';
+import { Podcast } from 'lucide-react';
+
+interface PromoVideoProps {
+  postcardIds: string[];
+}
+
+export default function PodcastVideo({ postcardIds }: PromoVideoProps) {
+  // 处理视频数据
+  const videos = postcardIds
+    .map((id) => PostcardList.find((p) => p.id === id))
+    .filter((postcard) => !!postcard)
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+
+  return (
+    <div className="mt-8 space-y-4 overflow-hidden">
+      <h2 className="text-2xl font-medium text-[var(--foreground)]">Podcast</h2>
+      {videos.length ? <VideoList videos={videos} /> : <EmptyState
+        Icon={Podcast}
+        message="Coming Soon"
+      />}
+    </div>
+  );
+}

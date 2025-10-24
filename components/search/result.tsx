@@ -5,8 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
-import { runnerList as runners } from '@database/runner';
-import { sponsorList as sponsors } from '@database/sponsor';
+import { RunnerList } from '@database/runner';
+import { SponsorList } from '@database/sponsor';
 import { getLocalizedRunnerName } from '@/utils/locale';
 import { searchRunners } from '@/utils/search';
 import CountryFlag from '@/components/common/CountryFlag';
@@ -22,7 +22,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
   const locale = useLocale();
 
   const searchResults = useMemo(() => {
-    return searchRunners(runners, searchTerm);
+    return searchRunners(RunnerList, searchTerm);
   }, [searchTerm]);
 
   if (searchResults.length === 0) {
@@ -76,7 +76,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
                 {runner.sponsors && runner.sponsors.length > 0 && (
                   <div className="flex items-center gap-2 flex-wrap">
                     {runner.sponsors.map((sponsor) => {
-                      const sponsorInfo = sponsors[sponsor];
+                      const sponsorInfo = SponsorList[sponsor];
                       if (!sponsorInfo) return null;
 
                       const logoSrc = resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light;

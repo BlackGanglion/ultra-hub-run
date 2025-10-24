@@ -1,6 +1,6 @@
 import type { Runner } from '@/types/runner';
 
-export const runnerList: Runner[] = [
+export const RunnerList: Runner[] = [
   {
     id: 'jim.walmsley',
     name: 'Jim Walmsley',
@@ -17,8 +17,8 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: null,
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['Hoka', 'Wahoo'],
   },
   {
@@ -37,8 +37,8 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: null,
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['RedBull', 'Salomon'],
   },
   {
@@ -57,8 +57,8 @@ export const runnerList: Runner[] = [
     linkedin_url: 'https://www.linkedin.com/in/kilianjornet',
     website_url: 'https://www.kilianjornet.cat',
     weibo_url: 'https://weibo.com/7985837243',
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['NNormal', 'COROS'],
   },
   {
@@ -77,8 +77,15 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: null,
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [
+      'NEg_p1Lw2l4',
+      'G7NjieGyGRY',
+      'DQSiygnDm-U',
+      'V8DfjXnIk6c'
+    ],
+    postcard_ids: [
+      'V8DfjXnIk6c'
+    ],
     sponsors: ['Salomon'],
   },
   {
@@ -97,8 +104,8 @@ export const runnerList: Runner[] = [
     linkedin_url: 'https://www.linkedin.com/in/katie-schide-b170b065',
     website_url: null,
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['On', 'Garmin'],
   },
   {
@@ -117,8 +124,8 @@ export const runnerList: Runner[] = [
     linkedin_url: 'https://www.linkedin.com/in/ruth-croft',
     website_url: null,
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['Adidas Terrex'],
   },
   {
@@ -137,8 +144,8 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: null,
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['asics', 'RedBull'],
   },
   {
@@ -158,8 +165,8 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: null,
     weibo_url: 'https://weibo.com/6083940990',
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['Salomon', 'Suunto'],
   },
   {
@@ -178,15 +185,15 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: 'https://www.francoisdhaene.com',
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['Salomon'],
   },
   {
     id: 'fuzhao.xiang',
     name: 'Fuzhao XIANG',
     'name:zh': '向付召',
-    gender : 'Women',
+    gender: 'Women',
     nationality: 'China',
     itra_url: 'https://itra.run/RunnerSpace/XIANG.Fuzhao/989977',
     utmb_url: 'https://utmb.world/runner/989977.fuzhao.xiang',
@@ -199,8 +206,8 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: null,
     weibo_url: 'https://weibo.com/3166470455',
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['Hoka', 'Garmin'],
   },
   {
@@ -219,8 +226,8 @@ export const runnerList: Runner[] = [
     linkedin_url: null,
     website_url: null,
     weibo_url: null,
-    vedio_urls: [],
-    postcard_urls: [],
+    promo_ids: [],
+    postcard_ids: [],
     sponsors: ['The North Face'],
   }
 ];

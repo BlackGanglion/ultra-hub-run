@@ -1,4 +1,6 @@
-export const sponsorList: Record<string, { official: string; dark: string; light: string }> = {
+import type { Sponsor } from '@/types/sponsor';
+
+export const SponsorList: Record<string, Sponsor> = {
   Hoka: {
     official: 'https://www.hoka.com',
     dark: '/sponsor/Hoka/Hoka.svg',

@@ -6,9 +6,8 @@ import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
-import { runnerList as runners } from '@database/runner';
-import { sponsorList as sponsors } from '@database/sponsor';
-// import { runnerListTest } from '@database/runner.test';
+import { RunnerList } from '@database/runner';
+import { SponsorList } from '@database/sponsor';
 import type { GroupByType, GroupedRunners } from '@/types/runner';
 import { getLocalizedRunnerName } from '@/utils/locale';
 import CountryFlag from '@/components/common/CountryFlag';
@@ -17,7 +16,7 @@ interface RunnerListProps {
   onGroupChange?: (groupBy: GroupByType, groupKeys: string[]) => void;
 }
 
-export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
+export default function Runners({ onGroupChange }: RunnerListProps = {}) {
   const { resolvedTheme } = useTheme();
   const t = useTranslations('runner');
   const locale = useLocale();
@@ -27,7 +26,7 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
   const groupedRunners = useMemo(() => {
     const groups: GroupedRunners = {};
 
-    runners.forEach((runner) => {
+    RunnerList.forEach((runner) => {
       let key = '';
 
       switch (groupBy) {
@@ -149,13 +148,13 @@ export default function RunnerList({ onGroupChange }: RunnerListProps = {}) {
                 <CountryFlag countryName={groupKey} size="lg" />
               ) : groupBy === 'sponsor' ? (
                 <a
-                  href={sponsors[groupKey]?.official}
+                  href={SponsorList[groupKey]?.official}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block"
                 >
                   <Image
-                    src={resolvedTheme === 'dark' ? sponsors[groupKey]?.dark : sponsors[groupKey]?.light}
+                    src={resolvedTheme === 'dark' ? SponsorList[groupKey]?.dark : SponsorList[groupKey]?.light}
                     alt={groupKey}
                     width={112}
                     height={112}

@@ -2,18 +2,20 @@
 
 import { useLocale } from 'next-intl';
 import Image from 'next/image';
-import { runnerList as runners } from '@database/runner';
-import { sponsorList as sponsors } from '@database/sponsor';
+import { RunnerList } from '@database/runner';
+import { SponsorList } from '@database/sponsor';
 import { getLocalizedRunnerName } from '@/utils/locale';
 import CountryFlag from '@/components/common/CountryFlag';
 import { useTheme } from 'next-themes';
 import SocialMediaLinks from './SocialMediaLinks';
 import PerformanceLinks from './PerformanceLinks';
+import PromoVideo from './PromoVideo';
+import PostcardVideo from './PostcardVideo';
 
 export default function RunnerDetail(props: { id: string }) {
   const locale = useLocale();
   const { resolvedTheme } = useTheme();
-  const runner = runners.find((r) => r.id === props.id);
+  const runner = RunnerList.find((r) => r.id === props.id);
 
   // This should not happen as we check in the page component
   if (!runner) {
@@ -27,7 +29,7 @@ export default function RunnerDetail(props: { id: string }) {
       {/* Main Content - Photo Left, Info Right */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         {/* Left - Square Photo */}
-        <div className="md:sticky md:top-4 md:self-start w-full aspect-square overflow-hidden bg-gray-100">
+        <div className="md:sticky md:top-14 md:self-start w-full aspect-square overflow-hidden bg-gray-100">
           <Image
             src={`/runner/${runner.id}/avatar.jpg`}
             alt={localizedName}
@@ -56,7 +58,7 @@ export default function RunnerDetail(props: { id: string }) {
               <h2 className="text-2xl font-medium text-[var(--foreground)]">Sponsors</h2>
               <div className="grid grid-cols-4 gap-4">
                 {runner.sponsors.map((sponsor) => {
-                  const sponsorInfo = sponsors[sponsor];
+                  const sponsorInfo = SponsorList[sponsor];
                   if (!sponsorInfo) return null;
 
                   return (
@@ -88,6 +90,12 @@ export default function RunnerDetail(props: { id: string }) {
           <SocialMediaLinks runner={runner} />
         </div>
       </div>
+
+      {/* Video Section */}
+      <PromoVideo promoIds={runner.promo_ids} />
+
+      {/* Postcard Section */}
+      <PostcardVideo postcardIds={runner.postcard_ids} />
     </div>
   );
 }

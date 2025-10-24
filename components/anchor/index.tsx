@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { ChevronRight, ChevronLeft } from 'lucide-react';
 import type { GroupByType } from '@/types/runner';
-import { sponsorList as sponsors } from '@database/sponsor';
+import { SponsorList } from '@database/sponsor';
 import CountryFlag from '@/components/common/CountryFlag';
 
 const STORAGE_KEY = 'anchor-nav-expanded';
@@ -53,10 +53,10 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
     }
 
     // 赞助商模式 - 显示 logo
-    if (groupBy === 'sponsor' && sponsors[key]) {
+    if (groupBy === 'sponsor' && SponsorList[key]) {
       return (
         <Image
-          src={resolvedTheme === 'dark' ? sponsors[key]?.dark : sponsors[key]?.light}
+          src={resolvedTheme === 'dark' ? SponsorList[key]?.dark : SponsorList[key]?.light}
           alt={key}
           width={40}
           height={40}

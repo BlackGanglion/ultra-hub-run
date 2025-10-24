@@ -189,9 +189,9 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                         />
                       </div>
 
-                      {/* Name and Flag */}
+                      {/* Name and Flag - Allow text wrapping */}
                       <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-base text-[var(--foreground)] truncate">
+                        <h3 className="font-bold text-base text-[var(--foreground)]">
                           {localizedName}
                         </h3>
                         <div className="flex items-center gap-2 mt-1">
@@ -200,7 +200,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                       </div>
 
                       {/* Discover More Button */}
-                      <div className="flex-shrink-0">
+                      <div className="flex-shrink-0 flex items-center">
                         <Link
                           href={`/runner/${runner.id}`}
                           className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"

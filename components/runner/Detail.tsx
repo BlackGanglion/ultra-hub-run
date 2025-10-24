@@ -25,11 +25,11 @@ export default function RunnerDetail(props: { id: string }) {
   const localizedName = getLocalizedRunnerName(runner, locale);
 
   return (
-    <div className="max-w-5xl mx-auto py-12">
+    <div className="w-full max-w-5xl mx-auto py-12">
       {/* Main Content - Photo Left, Info Right */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         {/* Left - Square Photo */}
-        <div className="md:sticky md:top-14 md:self-start w-full aspect-square overflow-hidden bg-gray-100">
+        <div className="md:sticky md:top-4 md:self-start w-full aspect-square overflow-hidden bg-gray-100">
           <Image
             src={`/runner/${runner.id}/avatar.jpg`}
             alt={localizedName}

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Globe } from 'lucide-react';
 import type { Runner } from '@/types/runner';
 
@@ -77,6 +77,7 @@ export default function SocialMediaLinks({ runner }: { runner: Runner }) {
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const locale = useLocale();
+  const t = useTranslations('runnerDetail');
 
   // Avoid hydration mismatch
   useEffect(() => {
@@ -93,7 +94,7 @@ export default function SocialMediaLinks({ runner }: { runner: Runner }) {
 
   return (
     <div className="space-y-3">
-      <h2 className="text-2xl font-medium text-[var(--foreground)]">Social Media</h2>
+      <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('socialMedia')}</h2>
       <div className="grid grid-cols-5 gap-3">
         {visiblePlatforms.map((platform) => {
           const url = runner[platform.key] as string | null;

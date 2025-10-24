@@ -21,6 +21,14 @@
     "sortByCountry": "국가",
     "sortBySponsor": "스폰서"
   },
+  "runnerDetail": {
+    "sponsors": "스폰서",
+    "performance": "성적",
+    "socialMedia": "소셜 미디어",
+    "podcast": "팟캐스트",
+    "promoVideos": "프로모션 비디오",
+    "comingSoon": "곧 공개"
+  },
   "language": {
     "zh": "简体中文",
     "zh-TW": "繁體中文",

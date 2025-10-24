@@ -1,13 +1,17 @@
+'use client';
+
 import { PostcardList } from '@database/podcast';
 import VideoList from './VideoList';
 import EmptyState from './EmptyState';
 import { Podcast } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 interface PromoVideoProps {
   postcardIds: string[];
 }
 
 export default function PodcastVideo({ postcardIds }: PromoVideoProps) {
+  const t = useTranslations('runnerDetail');
   // 处理视频数据
   const videos = postcardIds
     .map((id) => PostcardList.find((p) => p.id === id))
@@ -16,10 +20,10 @@ export default function PodcastVideo({ postcardIds }: PromoVideoProps) {
 
   return (
     <div className="mt-8 space-y-4 w-full overflow-hidden">
-      <h2 className="text-2xl font-medium text-[var(--foreground)]">Podcast</h2>
+      <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('podcast')}</h2>
       {videos.length ? <VideoList videos={videos} /> : <EmptyState
         Icon={Podcast}
-        message="Coming Soon"
+        message={t('comingSoon')}
       />}
     </div>
   );

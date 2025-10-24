@@ -21,6 +21,14 @@
     "sortByCountry": "País",
     "sortBySponsor": "Patrocinador"
   },
+  "runnerDetail": {
+    "sponsors": "Patrocinadores",
+    "performance": "Rendimiento",
+    "socialMedia": "Redes Sociales",
+    "podcast": "Podcast",
+    "promoVideos": "Videos Promocionales",
+    "comingSoon": "Próximamente"
+  },
   "language": {
     "zh": "简体中文",
     "zh-TW": "繁體中文",

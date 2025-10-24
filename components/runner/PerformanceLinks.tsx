@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import type { Runner } from '@/types/runner';
 
 interface PerformancePlatform {
@@ -33,6 +34,7 @@ const PerformancePlatforms: PerformancePlatform[] = [
 export default function PerformanceLinks({ runner }: { runner: Runner }) {
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
+  const t = useTranslations('runnerDetail');
 
   // Avoid hydration mismatch
   useEffect(() => {
@@ -48,7 +50,7 @@ export default function PerformanceLinks({ runner }: { runner: Runner }) {
 
   return (
     <div className="space-y-3">
-      <h2 className="text-2xl font-medium text-[var(--foreground)]">Performance</h2>
+      <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('performance')}</h2>
       <div className="grid grid-cols-2 gap-4">
         {availableLinks.map((platform) => {
           const url = runner[platform.key] as string;

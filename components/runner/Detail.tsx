@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { RunnerList } from '@database/runner';
 import { SponsorList } from '@database/sponsor';
@@ -14,6 +14,7 @@ import PostcardVideo from './PostcardVideo';
 
 export default function RunnerDetail(props: { id: string }) {
   const locale = useLocale();
+  const t = useTranslations('runnerDetail');
   const { resolvedTheme } = useTheme();
   const runner = RunnerList.find((r) => r.id === props.id);
 
@@ -55,7 +56,7 @@ export default function RunnerDetail(props: { id: string }) {
           {/* Sponsors */}
           {runner.sponsors.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-2xl font-medium text-[var(--foreground)]">Sponsors</h2>
+              <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('sponsors')}</h2>
               <div className="grid grid-cols-4 gap-4">
                 {runner.sponsors.map((sponsor) => {
                   const sponsorInfo = SponsorList[sponsor];

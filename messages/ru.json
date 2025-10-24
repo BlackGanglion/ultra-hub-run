@@ -21,6 +21,14 @@
     "sortByCountry": "Страна",
     "sortBySponsor": "Спонсор"
   },
+  "runnerDetail": {
+    "sponsors": "Спонсоры",
+    "performance": "Результаты",
+    "socialMedia": "Социальные сети",
+    "podcast": "Подкаст",
+    "promoVideos": "Промо-видео",
+    "comingSoon": "Скоро"
+  },
   "language": {
     "zh": "简体中文",
     "zh-TW": "繁體中文",

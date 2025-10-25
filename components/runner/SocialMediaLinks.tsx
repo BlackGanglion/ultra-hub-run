@@ -65,6 +65,13 @@ const SocialPlatforms: SocialPlatform[] = [
     useLucideIcon: true,
   },
   {
+    name: 'Xiaohongshu',
+    key: 'xiaohongshu_url',
+    svgLogoDark: '/common/xiaohongshu-dark.svg',
+    svgLogoLight: '/common/xiaohongshu-light.svg',
+    showOnlyForLocales: ['zh', 'zh-TW'],
+  },
+  {
     name: 'Weibo',
     key: 'weibo_url',
     svgLogoDark: '/common/weibo-dark.svg',

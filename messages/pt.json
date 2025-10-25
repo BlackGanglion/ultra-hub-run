@@ -12,7 +12,8 @@
     "foundResults": "{count, plural, one {Encontrado} other {Encontrados}} {count} {count, plural, one {atleta de elite} other {atletas de elite}}"
   },
   "footer": {
-    "copyright": "© {year} Ultrahub · Base de Dados de Atletas de Elite de Trail Running"
+    "copyright": "© {year} Ultrahub · Base de Dados de Atletas de Elite de Trail Running",
+    "contact": "Entre em contato: contact@ultrahub.run"
   },
   "runner": {
     "discoverMore": "Descubra Mais",

@@ -12,7 +12,8 @@
     "foundResults": "{count} {count, plural, one {Elite} other {Eliten}} gefunden"
   },
   "footer": {
-    "copyright": "© {year} Ultrahub · Trail-Running-Eliten-Datenbank"
+    "copyright": "© {year} Ultrahub · Trail-Running-Eliten-Datenbank",
+    "contact": "Kontaktieren Sie uns: contact@ultrahub.run"
   },
   "runner": {
     "discoverMore": "Mehr Erfahren",

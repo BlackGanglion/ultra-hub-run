@@ -12,7 +12,8 @@
     "foundResults": "{count}人のエリートが見つかりました"
   },
   "footer": {
-    "copyright": "© {year} Ultrahub · トレイルランニングエリートデータベース"
+    "copyright": "© {year} Ultrahub · トレイルランニングエリートデータベース",
+    "contact": "お問い合わせ: contact@ultrahub.run"
   },
   "runner": {
     "discoverMore": "詳しく見る",

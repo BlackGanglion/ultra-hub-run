@@ -12,7 +12,8 @@
     "foundResults": "找到 {count} 位精英"
   },
   "footer": {
-    "copyright": "© {year} Ultrahub · 越野跑精英數據庫"
+    "copyright": "© {year} Ultrahub · 越野跑精英數據庫",
+    "contact": "聯繫我們: contact@ultrahub.run"
   },
   "runner": {
     "discoverMore": "了解更多",

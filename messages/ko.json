@@ -12,7 +12,8 @@
     "foundResults": "{count}명의 엘리트를 찾았습니다"
   },
   "footer": {
-    "copyright": "© {year} Ultrahub · 트레일 러닝 엘리트 데이터베이스"
+    "copyright": "© {year} Ultrahub · 트레일 러닝 엘리트 데이터베이스",
+    "contact": "문의하기: contact@ultrahub.run"
   },
   "runner": {
     "discoverMore": "더 알아보기",

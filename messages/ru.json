@@ -12,7 +12,8 @@
     "foundResults": "{count, plural, one {Найден} few {Найдено} other {Найдено}} {count} {count, plural, one {элитный спортсмен} few {элитных спортсмена} other {элитных спортсменов}}"
   },
   "footer": {
-    "copyright": "© {year} Ultrahub · База данных элитных трейлраннеров"
+    "copyright": "© {year} Ultrahub · База данных элитных трейлраннеров",
+    "contact": "Свяжитесь с нами: contact@ultrahub.run"
   },
   "runner": {
     "discoverMore": "Узнать Больше",

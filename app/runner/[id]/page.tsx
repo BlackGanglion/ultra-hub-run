@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import RunnerDetail from '@/components/runner/detail';
+import RunnerDetail from '@/components/runner/Detail';
 import { RunnerList } from '@database/runner';
 
 export default async function RunnerDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -11,5 +11,5 @@ export default async function RunnerDetailPage({ params }: { params: Promise<{ i
     notFound();
   }
 
-  return <RunnerDetail id={id} />
+  return <RunnerDetail id={id} />;
 }

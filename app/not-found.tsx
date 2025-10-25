@@ -12,9 +12,7 @@ export default function NotFound() {
       <div className="text-center space-y-6 py-20">
         <h1 className="text-6xl font-bold text-[var(--foreground)]">{t('title')}</h1>
         <h2 className="text-2xl font-semibold text-[var(--foreground)]">{t('heading')}</h2>
-        <p className="text-lg text-[var(--text-secondary)]">
-          {t('description')}
-        </p>
+        <p className="text-lg text-[var(--text-secondary)]">{t('description')}</p>
         <div className="pt-4">
           <Link
             href="/"

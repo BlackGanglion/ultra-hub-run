@@ -15,5 +15,5 @@ export const PromoList: Promo[] = [
     id: 'DQSiygnDm-U',
     created_at: '2019-04-03',
     url: 'https://www.youtube.com/watch?v=DQSiygnDm-U',
-  }
+  },
 ];

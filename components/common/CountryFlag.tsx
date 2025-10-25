@@ -45,10 +45,5 @@ export default function CountryFlag({
 
   const sizeClass = SIZE_CLASSES[size];
 
-  return (
-    <FlagComponent
-      className={`${sizeClass} rounded-sm ${className}`}
-      title={countryName}
-    />
-  );
+  return <FlagComponent className={`${sizeClass} rounded-sm ${className}`} title={countryName} />;
 }

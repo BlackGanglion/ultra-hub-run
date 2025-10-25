@@ -21,37 +21,37 @@ export const SponsorList: Record<string, Sponsor> = {
     dark: '/sponsor/NNormal/NNormal-dark.svg',
     light: '/sponsor/NNormal/NNormal-light.svg',
   },
-  'RedBull': {
+  RedBull: {
     official: 'https://www.redbull.com',
     dark: '/sponsor/RedBull/RedBull.svg',
     light: '/sponsor/RedBull/RedBull.svg',
   },
-  'On': {
+  On: {
     official: 'https://www.on.com',
     dark: '/sponsor/On/On-dark.svg',
     light: '/sponsor/On/On-light.svg',
   },
-  'Salomon': {
+  Salomon: {
     official: 'https://www.salomon.com',
     dark: '/sponsor/Salomon/Salomon-dark.svg',
     light: '/sponsor/Salomon/Salomon-light.svg',
   },
-  'Wahoo': {
+  Wahoo: {
     official: 'https://www.wahoofitness.com',
     dark: '/sponsor/Wahoo/Wahoo-dark.svg',
     light: '/sponsor/Wahoo/Wahoo-light.svg',
   },
-  'asics': {
+  asics: {
     official: 'https://www.asics.com',
     dark: '/sponsor/asics/asics-dark.svg',
     light: '/sponsor/asics/asics-light.svg',
   },
-  'Suunto': {
+  Suunto: {
     official: 'https://www.suunto.com',
     dark: '/sponsor/Suunto/Suunto-dark.svg',
     light: '/sponsor/Suunto/Suunto-light.svg',
   },
-  'Garmin': {
+  Garmin: {
     official: 'https://www.garmin.com',
     dark: '/sponsor/Garmin/Garmin-dark.svg',
     light: '/sponsor/Garmin/Garmin-light.svg',
@@ -61,4 +61,4 @@ export const SponsorList: Record<string, Sponsor> = {
     dark: '/sponsor/TNF/TNF-dark.svg',
     light: '/sponsor/TNF/TNF-light.svg',
   },
-}
+};

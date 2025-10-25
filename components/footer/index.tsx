@@ -43,9 +43,7 @@ export default function IndexFooter() {
 
             {/* Contact Section - Right */}
             <div className="text-center md:text-right">
-              <p className="text-sm text-gray-600 dark:text-white/60">
-                {t('contact')}
-              </p>
+              <p className="text-sm text-gray-600 dark:text-white/60">{t('contact')}</p>
             </div>
           </div>
         </div>

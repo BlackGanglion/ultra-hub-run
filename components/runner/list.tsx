@@ -57,7 +57,9 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
     Object.keys(groups)
       .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()))
       .forEach((key) => {
-        sortedGroups[key] = groups[key].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+        sortedGroups[key] = groups[key].sort((a, b) =>
+          a.name.toLowerCase().localeCompare(b.name.toLowerCase())
+        );
       });
 
     return sortedGroups;
@@ -143,7 +145,9 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
             className="flex items-start gap-6 mb-4 border-b border-[var(--border)]/30 pb-4 scroll-mt-20"
           >
             {/* Group Letter or Flag */}
-            <div className={`flex-shrink-0 flex items-center justify-center ${groupBy === 'sponsor' ? 'w-16 sm:w-32' : 'w-12'}`}>
+            <div
+              className={`flex-shrink-0 flex items-center justify-center ${groupBy === 'sponsor' ? 'w-16 sm:w-32' : 'w-12'}`}
+            >
               {groupBy === 'country' ? (
                 <CountryFlag countryName={groupKey} size="lg" />
               ) : groupBy === 'sponsor' ? (
@@ -154,7 +158,11 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                   className="block"
                 >
                   <Image
-                    src={resolvedTheme === 'dark' ? SponsorList[groupKey]?.dark : SponsorList[groupKey]?.light}
+                    src={
+                      resolvedTheme === 'dark'
+                        ? SponsorList[groupKey]?.dark
+                        : SponsorList[groupKey]?.light
+                    }
                     alt={groupKey}
                     width={112}
                     height={112}
@@ -172,84 +180,84 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                 {runners.map((runner) => {
                   const localizedName = getLocalizedRunnerName(runner, locale);
                   return (
-                  <div
-                    key={runner.id}
-                    className="group transition-transform duration-300 cursor-pointer"
-                  >
-                    {/* Mobile Layout - Horizontal */}
-                    <div className="flex sm:hidden items-center gap-3">
-                      {/* Avatar */}
-                      <div className="w-16 h-16 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                        <Image
-                          src={`/runner/${runner.id}/avatar.jpg`}
-                          alt={runner.name}
-                          width={64}
-                          height={64}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                    <div
+                      key={runner.id}
+                      className="group transition-transform duration-300 cursor-pointer"
+                    >
+                      {/* Mobile Layout - Horizontal */}
+                      <div className="flex sm:hidden items-center gap-3">
+                        {/* Avatar */}
+                        <div className="w-16 h-16 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                          <Image
+                            src={`/runner/${runner.id}/avatar.jpg`}
+                            alt={runner.name}
+                            width={64}
+                            height={64}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
 
-                      {/* Name and Flag - Allow text wrapping */}
-                      <div className="flex-1 min-w-0">
-                        <h3 className="font-bold text-base text-[var(--foreground)]">
-                          {localizedName}
-                        </h3>
-                        <div className="flex items-center gap-2 mt-1">
-                          <CountryFlag countryName={runner.nationality} />
+                        {/* Name and Flag - Allow text wrapping */}
+                        <div className="flex-1 min-w-0">
+                          <h3 className="font-bold text-base text-[var(--foreground)]">
+                            {localizedName}
+                          </h3>
+                          <div className="flex items-center gap-2 mt-1">
+                            <CountryFlag countryName={runner.nationality} />
+                          </div>
+                        </div>
+
+                        {/* Discover More Button */}
+                        <div className="flex-shrink-0 flex items-center">
+                          <Link
+                            href={`/runner/${runner.id}`}
+                            className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
+                          >
+                            {t('discoverMore')}
+                          </Link>
                         </div>
                       </div>
 
-                      {/* Discover More Button */}
-                      <div className="flex-shrink-0 flex items-center">
+                      {/* Desktop Layout - Vertical */}
+                      <div className="hidden sm:block">
+                        {/* Avatar */}
+                        <div className="w-full aspect-square overflow-hidden bg-gray-100 mb-3">
+                          <Image
+                            src={`/runner/${runner.id}/avatar.jpg`}
+                            alt={runner.name}
+                            width={240}
+                            height={240}
+                            className="w-full h-full object-cover transition-all duration-300"
+                          />
+                        </div>
+
+                        {/* Name and Flag Row */}
+                        <div className="flex items-center justify-between mb-1">
+                          <h3
+                            className={`font-bold text-[var(--foreground)] flex-1 ${
+                              localizedName.length > 18
+                                ? 'text-sm'
+                                : localizedName.length > 15
+                                  ? 'text-base'
+                                  : 'text-lg'
+                            }`}
+                          >
+                            {localizedName}
+                          </h3>
+                          <div className="flex-shrink-0 ml-2">
+                            <CountryFlag countryName={runner.nationality} />
+                          </div>
+                        </div>
+
+                        {/* Discover More Button */}
                         <Link
                           href={`/runner/${runner.id}`}
-                          className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
+                          className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide"
                         >
                           {t('discoverMore')}
                         </Link>
                       </div>
                     </div>
-
-                    {/* Desktop Layout - Vertical */}
-                    <div className="hidden sm:block">
-                      {/* Avatar */}
-                      <div className="w-full aspect-square overflow-hidden bg-gray-100 mb-3">
-                        <Image
-                          src={`/runner/${runner.id}/avatar.jpg`}
-                          alt={runner.name}
-                          width={240}
-                          height={240}
-                          className="w-full h-full object-cover transition-all duration-300"
-                        />
-                      </div>
-
-                      {/* Name and Flag Row */}
-                      <div className="flex items-center justify-between mb-1">
-                        <h3
-                          className={`font-bold text-[var(--foreground)] flex-1 ${
-                            localizedName.length > 18
-                              ? 'text-sm'
-                              : localizedName.length > 15
-                                ? 'text-base'
-                                : 'text-lg'
-                          }`}
-                        >
-                          {localizedName}
-                        </h3>
-                        <div className="flex-shrink-0 ml-2">
-                          <CountryFlag countryName={runner.nationality} />
-                        </div>
-                      </div>
-
-                      {/* Discover More Button */}
-                      <Link
-                        href={`/runner/${runner.id}`}
-                        className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide"
-                      >
-                        {t('discoverMore')}
-                      </Link>
-                    </div>
-                  </div>
                   );
                 })}
               </div>

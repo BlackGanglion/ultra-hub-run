@@ -21,10 +21,11 @@ export default function PodcastVideo({ postcardIds }: PromoVideoProps) {
   return (
     <div className="mt-8 space-y-4 w-full overflow-hidden">
       <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('podcast')}</h2>
-      {videos.length ? <VideoList videos={videos} /> : <EmptyState
-        Icon={Podcast}
-        message={t('comingSoon')}
-      />}
+      {videos.length ? (
+        <VideoList videos={videos} />
+      ) : (
+        <EmptyState Icon={Podcast} message={t('comingSoon')} />
+      )}
     </div>
   );
 }

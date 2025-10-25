@@ -79,7 +79,8 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
                       const sponsorInfo = SponsorList[sponsor];
                       if (!sponsorInfo) return null;
 
-                      const logoSrc = resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light;
+                      const logoSrc =
+                        resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light;
 
                       return (
                         <a

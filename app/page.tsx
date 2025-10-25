@@ -35,9 +35,11 @@ export default function IndexPage() {
       </div>
 
       {/** 搜索框 */}
-      <SearchBox onSearch={(query) => {
-        setSearchTerm(query);
-      }} />
+      <SearchBox
+        onSearch={(query) => {
+          setSearchTerm(query);
+        }}
+      />
 
       {/** 搜索结果 */}
       {searchTerm && <SearchResult searchTerm={searchTerm} />}

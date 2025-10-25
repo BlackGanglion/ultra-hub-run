@@ -81,15 +81,8 @@ export const RunnerList: Runner[] = [
     xiaohongshu_url: null,
     website_url: null,
     weibo_url: null,
-    promo_ids: [
-      'NEg_p1Lw2l4',
-      'G7NjieGyGRY',
-      'DQSiygnDm-U',
-      'V8DfjXnIk6c'
-    ],
-    postcard_ids: [
-      'V8DfjXnIk6c'
-    ],
+    promo_ids: ['NEg_p1Lw2l4', 'G7NjieGyGRY', 'DQSiygnDm-U', 'V8DfjXnIk6c'],
+    postcard_ids: ['V8DfjXnIk6c'],
     sponsors: ['Salomon'],
   },
   {
@@ -179,10 +172,10 @@ export const RunnerList: Runner[] = [
   },
   {
     id: 'francois.dhaene',
-    name: 'François D\'Haene',
+    name: "François D'Haene",
     gender: 'Men',
     nationality: 'France',
-    itra_url: 'https://itra.run/RunnerSpace/D\'HAENE.Fran%C3%A7ois/8908',
+    itra_url: "https://itra.run/RunnerSpace/D'HAENE.Fran%C3%A7ois/8908",
     utmb_url: 'https://utmb.world/runner/8908.francois.dhaene',
     strava_url: 'https://www.strava.com/pros/9893449',
     x_url: 'https://x.com/francoisdhaene',
@@ -240,5 +233,5 @@ export const RunnerList: Runner[] = [
     promo_ids: [],
     postcard_ids: [],
     sponsors: ['The North Face'],
-  }
+  },
 ];

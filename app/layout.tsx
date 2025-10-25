@@ -24,7 +24,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-
     <html suppressHydrationWarning>
       <body className={`${inter.className} ${notoSansSC.className}`}>
         <GoogleAnalytics />
@@ -43,9 +42,9 @@ export default function RootLayout({
                 <IndexFooter />
               </main>
             </LocaleProvider>
-          </ThemeProvider >
+          </ThemeProvider>
         </div>
       </body>
-    </html >
+    </html>
   );
 }

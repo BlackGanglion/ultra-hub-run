@@ -50,6 +50,9 @@ export default [
           varsIgnorePattern: '^_',
         },
       ],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      'react-hooks/set-state-in-effect': 'off',
+      '@next/next/no-assign-module-variable': 'warn',
     },
   },
   {

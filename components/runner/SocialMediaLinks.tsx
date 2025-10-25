@@ -114,11 +114,7 @@ export default function SocialMediaLinks({ runner }: { runner: Runner }) {
                 <Globe
                   size={60}
                   className={
-                    hasLink
-                      ? isDark
-                        ? 'text-white'
-                        : 'text-black'
-                      : 'text-gray-400 opacity-50'
+                    hasLink ? (isDark ? 'text-white' : 'text-black') : 'text-gray-400 opacity-50'
                   }
                   strokeWidth={1.5}
                 />
@@ -151,10 +147,7 @@ export default function SocialMediaLinks({ runner }: { runner: Runner }) {
           }
 
           return (
-            <div
-              key={platform.key}
-              className="block py-3 px-4 rounded-lg cursor-not-allowed"
-            >
+            <div key={platform.key} className="block py-3 px-4 rounded-lg cursor-not-allowed">
               {content}
             </div>
           );

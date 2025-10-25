@@ -35,12 +35,7 @@ export default function VideoList({ videos }: VideoListProps) {
             }
 
             if (videoId) {
-              return (
-                <YouTubeVideoPlayer
-                  key={video.id || index}
-                  videoId={videoId}
-                />
-              );
+              return <YouTubeVideoPlayer key={video.id || index} videoId={videoId} />;
             }
           }
 

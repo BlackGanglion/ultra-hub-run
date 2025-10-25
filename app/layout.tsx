@@ -6,6 +6,8 @@ import IndexFooter from '@/components/footer';
 import IndexHeader from '@/components/header';
 import { inter, notoSansSC } from '@/utils/fonts';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import './globals.css';
 
@@ -27,6 +29,8 @@ export default function RootLayout({
     <html suppressHydrationWarning>
       <body className={`${inter.className} ${notoSansSC.className}`}>
         <GoogleAnalytics />
+        <Analytics />
+        <SpeedInsights />
         <div className="mx-auto w-full px-4 md:px-12">
           <ThemeProvider
             attribute="class"

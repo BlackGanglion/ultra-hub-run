@@ -1,0 +1,51 @@
+{
+  "home": {
+    "title": "Find Your Favorite Elite",
+    "description": "Ultrahub is the definitive database of trail running elites from around the world.",
+    "descriptionDetail": "Find elite profiles, social media links, race videos, and podcast interviews all in one place."
+  },
+  "search": {
+    "placeholder": "Search elite names...",
+    "clear": "Clear search",
+    "noResults": "No results found for \"{searchTerm}\"",
+    "tryDifferent": "Try searching with a different name",
+    "foundResults": "Found {count} {count, plural, one {elite} other {elites}}"
+  },
+  "footer": {
+    "copyright": "© {year} Ultrahub · Trail Running Elites Database",
+    "contact": "Contact us: contact@ultrahub.run"
+  },
+  "runner": {
+    "discoverMore": "Discover More",
+    "sortBy": "Sort by:",
+    "sortByAlphabet": "Name (A-Z)",
+    "sortByCountry": "Country",
+    "sortBySponsor": "Sponsor"
+  },
+  "runnerDetail": {
+    "sponsors": "Sponsors",
+    "performance": "Performance",
+    "socialMedia": "Social Media",
+    "podcast": "Podcast",
+    "promoVideos": "Promo Videos",
+    "comingSoon": "Coming Soon"
+  },
+  "language": {
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "Page Not Found",
+    "description": "The page you are looking for does not exist.",
+    "backToHome": "Back to Home"
+  }
+}

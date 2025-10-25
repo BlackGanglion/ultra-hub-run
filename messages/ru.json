@@ -1,0 +1,51 @@
+{
+  "home": {
+    "title": "Найдите Своего Любимого Элитного Спортсмена",
+    "description": "Ultrahub — это авторитетная база данных элитных трейлраннеров со всего мира.",
+    "descriptionDetail": "Найдите профили элитных спортсменов, ссылки на социальные сети, видео гонок и интервью подкастов в одном месте."
+  },
+  "search": {
+    "placeholder": "Поиск имен элитных спортсменов...",
+    "clear": "Очистить поиск",
+    "noResults": "Результатов для \"{searchTerm}\" не найдено",
+    "tryDifferent": "Попробуйте поискать другое имя",
+    "foundResults": "{count, plural, one {Найден} few {Найдено} other {Найдено}} {count} {count, plural, one {элитный спортсмен} few {элитных спортсмена} other {элитных спортсменов}}"
+  },
+  "footer": {
+    "copyright": "© {year} Ultrahub · База данных элитных трейлраннеров",
+    "contact": "Свяжитесь с нами: contact@ultrahub.run"
+  },
+  "runner": {
+    "discoverMore": "Узнать Больше",
+    "sortBy": "Сортировать по:",
+    "sortByAlphabet": "Имя (A-Z)",
+    "sortByCountry": "Страна",
+    "sortBySponsor": "Спонсор"
+  },
+  "runnerDetail": {
+    "sponsors": "Спонсоры",
+    "performance": "Результаты",
+    "socialMedia": "Социальные сети",
+    "podcast": "Подкаст",
+    "promoVideos": "Промо-видео",
+    "comingSoon": "Скоро"
+  },
+  "language": {
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "Страница Не Найдена",
+    "description": "Страница, которую вы ищете, не существует.",
+    "backToHome": "Вернуться на Главную"
+  }
+}

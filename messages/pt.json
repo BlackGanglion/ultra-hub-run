@@ -1,0 +1,51 @@
+{
+  "home": {
+    "title": "Encontre Seu Atleta de Elite Favorito",
+    "description": "Ultrahub é o banco de dados definitivo de atletas de elite de trail running de todo o mundo.",
+    "descriptionDetail": "Encontre perfis de atletas de elite, links de mídia social, vídeos de corrida e entrevistas de podcast em um só lugar."
+  },
+  "search": {
+    "placeholder": "Pesquisar nomes de atletas de elite...",
+    "clear": "Limpar pesquisa",
+    "noResults": "Nenhum resultado encontrado para \"{searchTerm}\"",
+    "tryDifferent": "Tente pesquisar com um nome diferente",
+    "foundResults": "{count, plural, one {Encontrado} other {Encontrados}} {count} {count, plural, one {atleta de elite} other {atletas de elite}}"
+  },
+  "footer": {
+    "copyright": "© {year} Ultrahub · Base de Dados de Atletas de Elite de Trail Running",
+    "contact": "Entre em contato: contact@ultrahub.run"
+  },
+  "runner": {
+    "discoverMore": "Descubra Mais",
+    "sortBy": "Ordenar por:",
+    "sortByAlphabet": "Nome (A-Z)",
+    "sortByCountry": "País",
+    "sortBySponsor": "Patrocinador"
+  },
+  "runnerDetail": {
+    "sponsors": "Patrocinadores",
+    "performance": "Desempenho",
+    "socialMedia": "Redes Sociais",
+    "podcast": "Podcast",
+    "promoVideos": "Vídeos Promocionais",
+    "comingSoon": "Em Breve"
+  },
+  "language": {
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "Página Não Encontrada",
+    "description": "A página que você está procurando não existe.",
+    "backToHome": "Voltar para o Início"
+  }
+}

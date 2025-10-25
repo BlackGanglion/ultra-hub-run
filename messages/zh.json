@@ -1,0 +1,51 @@
+{
+  "home": {
+    "title": "寻找你最喜爱的越野跑精英",
+    "description": "Ultrahub 是全球精英越野跑精英的权威数据库。",
+    "descriptionDetail": "在这里查找精英信息、社媒链接、比赛视频和播客访谈。"
+  },
+  "search": {
+    "placeholder": "搜索精英姓名...",
+    "clear": "清空搜索",
+    "noResults": "未找到 {searchTerm} 的结果",
+    "tryDifferent": "尝试搜索其他名字",
+    "foundResults": "找到 {count} 位精英"
+  },
+  "footer": {
+    "copyright": "© {year} Ultrahub · 越野跑精英数据库",
+    "contact": "联系我们: contact@ultrahub.run"
+  },
+  "runner": {
+    "discoverMore": "了解更多",
+    "sortBy": "排序方式:",
+    "sortByAlphabet": "姓名 (A-Z)",
+    "sortByCountry": "国家",
+    "sortBySponsor": "赞助商"
+  },
+  "runnerDetail": {
+    "sponsors": "赞助商",
+    "performance": "比赛成绩",
+    "socialMedia": "社交媒体",
+    "podcast": "播客",
+    "promoVideos": "宣传视频",
+    "comingSoon": "即将推出"
+  },
+  "language": {
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한国어",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "页面未找到",
+    "description": "您查找的页面不存在。",
+    "backToHome": "返回首页"
+  }
+}

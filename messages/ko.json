@@ -1,0 +1,51 @@
+{
+  "home": {
+    "title": "좋아하는 엘리트를 찾아보세요",
+    "description": "Ultrahub는 전 세계 트레일 러닝 엘리트의 권위 있는 데이터베이스입니다.",
+    "descriptionDetail": "엘리트 프로필, 소셜 미디어 링크, 경주 비디오 및 팟캐스트 인터뷰를 한 곳에서 찾을 수 있습니다."
+  },
+  "search": {
+    "placeholder": "엘리트 이름 검색...",
+    "clear": "검색 지우기",
+    "noResults": "\"{searchTerm}\"에 대한 결과를 찾을 수 없습니다",
+    "tryDifferent": "다른 이름으로 검색해 보세요",
+    "foundResults": "{count}명의 엘리트를 찾았습니다"
+  },
+  "footer": {
+    "copyright": "© {year} Ultrahub · 트레일 러닝 엘리트 데이터베이스",
+    "contact": "문의하기: contact@ultrahub.run"
+  },
+  "runner": {
+    "discoverMore": "더 알아보기",
+    "sortBy": "정렬 기준:",
+    "sortByAlphabet": "이름 (A-Z)",
+    "sortByCountry": "국가",
+    "sortBySponsor": "스폰서"
+  },
+  "runnerDetail": {
+    "sponsors": "스폰서",
+    "performance": "성적",
+    "socialMedia": "소셜 미디어",
+    "podcast": "팟캐스트",
+    "promoVideos": "프로모션 비디오",
+    "comingSoon": "곧 공개"
+  },
+  "language": {
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "페이지를 찾을 수 없습니다",
+    "description": "찾으시는 페이지가 존재하지 않습니다.",
+    "backToHome": "홈으로 돌아가기"
+  }
+}

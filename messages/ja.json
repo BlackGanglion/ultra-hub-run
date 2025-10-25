@@ -1,0 +1,51 @@
+{
+  "home": {
+    "title": "お気に入りのエリートを見つけよう",
+    "description": "Ultrahubは、世界中のトレイルランニングエリートの決定版データベースです。",
+    "descriptionDetail": "エリートのプロフィール、ソーシャルメディアリンク、レース動画、ポッドキャストインタビューを一箇所で検索できます。"
+  },
+  "search": {
+    "placeholder": "エリート名を検索...",
+    "clear": "検索をクリア",
+    "noResults": "「{searchTerm}」の検索結果が見つかりません",
+    "tryDifferent": "別の名前で検索してください",
+    "foundResults": "{count}人のエリートが見つかりました"
+  },
+  "footer": {
+    "copyright": "© {year} Ultrahub · トレイルランニングエリートデータベース",
+    "contact": "お問い合わせ: contact@ultrahub.run"
+  },
+  "runner": {
+    "discoverMore": "詳しく見る",
+    "sortBy": "並び替え:",
+    "sortByAlphabet": "名前 (A-Z)",
+    "sortByCountry": "国",
+    "sortBySponsor": "スポンサー"
+  },
+  "runnerDetail": {
+    "sponsors": "スポンサー",
+    "performance": "パフォーマンス",
+    "socialMedia": "ソーシャルメディア",
+    "podcast": "ポッドキャスト",
+    "promoVideos": "プロモーションビデオ",
+    "comingSoon": "近日公開"
+  },
+  "language": {
+    "zh": "简体中文",
+    "zh-TW": "繁體中文",
+    "en": "English",
+    "de": "Deutsch",
+    "fr": "Français",
+    "ja": "日本語",
+    "ko": "한국어",
+    "es": "Español",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "notFound": {
+    "title": "404",
+    "heading": "ページが見つかりません",
+    "description": "お探しのページは存在しません。",
+    "backToHome": "ホームに戻る"
+  }
+}

@@ -5,6 +5,7 @@ import zhMessages from '@/messages/zh.json';
 import IndexFooter from '@/components/footer';
 import IndexHeader from '@/components/header';
 import { inter, notoSansSC } from '@/utils/fonts';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 
 import './globals.css';
 
@@ -26,6 +27,7 @@ export default function RootLayout({
 
     <html suppressHydrationWarning>
       <body className={`${inter.className} ${notoSansSC.className}`}>
+        <GoogleAnalytics />
         <div className="mx-auto w-full px-4 md:px-12">
           <ThemeProvider
             attribute="class"

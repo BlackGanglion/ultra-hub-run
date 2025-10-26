@@ -16,7 +16,7 @@ export function ThemeToggle() {
   if (!mounted) {
     return (
       <button
-        className="rounded-lg p-2 transition-colors hover:bg-[var(--card-hover)]"
+        className="rounded-lg p-2 transition-colors hover:bg-(--card-hover)]"
         aria-label="Toggle theme"
       >
         <div className="h-5 w-5" />
@@ -37,20 +37,20 @@ export function ThemeToggle() {
   const getIcon = () => {
     switch (theme) {
       case 'light':
-        return <Sun className="h-5 w-5 text-[var(--foreground)]" />;
+        return <Sun className="h-5 w-5 text-foreground" />;
       case 'dark':
-        return <Moon className="h-5 w-5 text-[var(--foreground)]" />;
+        return <Moon className="h-5 w-5 text-foreground" />;
       case 'system':
-        return <Monitor className="h-5 w-5 text-[var(--foreground)]" />;
+        return <Monitor className="h-5 w-5 text-foreground" />;
       default:
-        return <Monitor className="h-5 w-5 text-[var(--foreground)]" />;
+        return <Monitor className="h-5 w-5 text-foreground" />;
     }
   };
 
   return (
     <button
       onClick={cycleTheme}
-      className="rounded-lg p-2 transition-colors hover:bg-[var(--card-hover)]"
+      className="rounded-lg p-2 transition-colors hover:bg-(--card-hover)]"
       aria-label="Toggle theme"
       title={`Current theme: ${theme}`}
     >

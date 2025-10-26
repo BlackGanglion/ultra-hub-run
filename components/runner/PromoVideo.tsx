@@ -19,7 +19,7 @@ export default function PromoVideo({ promoIds }: PromoVideoProps) {
 
   return (
     <div className="mt-8 space-y-4 w-full overflow-hidden">
-      <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('promoVideos')}</h2>
+      <h2 className="text-2xl font-medium text-foreground">{t('promoVideos')}</h2>
       {videos.length ? <VideoList videos={videos} /> : <EmptyState message={t('comingSoon')} />}
     </div>
   );

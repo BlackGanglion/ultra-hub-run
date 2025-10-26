@@ -20,7 +20,7 @@ export default function IndexPage() {
   }, []);
 
   return (
-    <div className="flex-grow">
+    <div className="grow">
       {/** 题头 */}
       <div className="mx-auto w-full pb-6 pt-6 md:pb-0 md:pt-10 lg:pt-[42px]">
         <div className="mx-auto flex max-w-7xl flex-col items-center text-center md:mb-8 lg:mb-12">

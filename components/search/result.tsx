@@ -51,9 +51,9 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
           return (
             <div
               key={runner.id}
-              className="flex items-center gap-4 p-3 sm:p-4 bg-[var(--card-bg)] rounded-lg border border-[var(--border)] hover:border-[var(--primary)] transition-all duration-300 hover:shadow-md"
+              className="flex items-center gap-4 p-3 sm:p-4 bg-card rounded-lg border border-border hover:border-primary transition-all duration-300 hover:shadow-md"
             >
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                 <Image
                   src={`/runner/${runner.id}/avatar.jpg`}
                   alt={localizedName}
@@ -65,10 +65,10 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-2">
-                  <h3 className="font-bold text-base sm:text-lg text-[var(--foreground)] truncate">
+                  <h3 className="font-bold text-base sm:text-lg text-foreground truncate">
                     {localizedName}
                   </h3>
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <CountryFlag countryName={runner.nationality} />
                   </div>
                 </div>
@@ -105,10 +105,10 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
                 )}
               </div>
 
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                 <Link
                   href={`/runner/${runner.id}`}
-                  className="text-[10px] sm:text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
+                  className="text-[10px] sm:text-xs font-light cursor-pointer text-foreground border-b border-foreground pb-0.5 hover:text-primary hover:border-primary transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
                 >
                   {tRunner('discoverMore')}
                 </Link>

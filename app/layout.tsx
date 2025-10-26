@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   icons: {
     icon: '/common/favicon.ico',
   },
+  alternates: {
+    canonical: 'https://ultrahub.run',
+  },
 };
 
 export default function RootLayout({

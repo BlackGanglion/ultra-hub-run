@@ -50,6 +50,9 @@ export async function generateMetadata({
   return {
     title: `${displayName} - Trail Running Elite | Ultrahub`,
     description: `View ${displayName}'s complete trail running profile from ${runner.nationality}. Find race results, social media links, videos, and sponsor information on Ultrahub.`,
+    alternates: {
+      canonical: `https://ultrahub.run/runner/${id}`,
+    },
   };
 }
 

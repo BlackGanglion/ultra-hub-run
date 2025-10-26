@@ -6,7 +6,9 @@
     },
     "runner": {
       "titleTemplate": "{name} - トレイルランニングエリート | Ultrahub",
-      "descriptionTemplate": "トレイルランニングエリート {name} の完全なプロフィールをご覧ください。レース結果、ソーシャルメディアリンク、動画、スポンサー情報をUltrahubで見つけましょう。"
+      "descriptionTemplate": "トレイルランニングエリート {name} の完全なプロフィールをご覧ください。レース結果、ソーシャルメディアリンク、動画、スポンサー情報をUltrahubで見つけましょう。",
+      "notFoundTitle": "ランナーが見つかりません - Ultrahub",
+      "notFoundDescription": "お探しのランナープロフィールは見つかりませんでした。"
     }
   },
   "home": {

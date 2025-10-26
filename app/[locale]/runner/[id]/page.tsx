@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import RunnerDetail from '@/components/runner/Detail';
 import { RunnerList } from '@database/runner';
 import type { Runner } from '@/types/runner';
@@ -43,9 +43,11 @@ export async function generateMetadata({
   const runner = RunnerList.find((r) => r.id === id);
 
   if (!runner) {
+    const t = await getTranslations({ locale, namespace: 'seo.runner' });
+
     return {
-      title: 'Runner Not Found - Ultrahub',
-      description: 'The requested runner profile could not be found.',
+      title: t('notFoundTitle'),
+      description: t('notFoundDescription'),
     };
   }
 

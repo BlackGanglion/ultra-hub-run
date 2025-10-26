@@ -6,7 +6,9 @@
     },
     "runner": {
       "titleTemplate": "{name} - Trail Running Elite | Ultrahub",
-      "descriptionTemplate": "View {name}'s complete trail running profile. Find race results, social media links, videos, and sponsor information on Ultrahub."
+      "descriptionTemplate": "View {name}'s complete trail running profile. Find race results, social media links, videos, and sponsor information on Ultrahub.",
+      "notFoundTitle": "Elite Not Found - Ultrahub",
+      "notFoundDescription": "The requested elite profile could not be found."
     }
   },
   "home": {

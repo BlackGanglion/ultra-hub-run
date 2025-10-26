@@ -6,7 +6,9 @@
     },
     "runner": {
       "titleTemplate": "{name} - Atleta de Elite de Trail Running | Ultrahub",
-      "descriptionTemplate": "Veja o perfil completo de trail running de {name}. Encontre resultados de corridas, links de mídia social, vídeos e informações de patrocinadores no Ultrahub."
+      "descriptionTemplate": "Veja o perfil completo de trail running de {name}. Encontre resultados de corridas, links de mídia social, vídeos e informações de patrocinadores no Ultrahub.",
+      "notFoundTitle": "Atleta de Elite Não Encontrado - Ultrahub",
+      "notFoundDescription": "O perfil de atleta de elite solicitado não foi encontrado."
     }
   },
   "home": {

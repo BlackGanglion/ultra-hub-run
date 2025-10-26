@@ -6,7 +6,9 @@
     },
     "runner": {
       "titleTemplate": "{name} - 트레일 러닝 엘리트 | Ultrahub",
-      "descriptionTemplate": "트레일 러닝 엘리트 {name} 의 완전한 프로필을 확인하세요. Ultrahub에서 경주 결과, 소셜 미디어 링크, 비디오 및 스폰서 정보를 찾아보세요."
+      "descriptionTemplate": "트레일 러닝 엘리트 {name} 의 완전한 프로필을 확인하세요. Ultrahub에서 경주 결과, 소셜 미디어 링크, 비디오 및 스폰서 정보를 찾아보세요.",
+      "notFoundTitle": "러너를 찾을 수 없습니다 - Ultrahub",
+      "notFoundDescription": "요청하신 러너 프로필을 찾을 수 없습니다."
     }
   },
   "home": {

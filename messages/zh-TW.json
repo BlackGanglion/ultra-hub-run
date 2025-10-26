@@ -6,7 +6,9 @@
     },
     "runner": {
       "titleTemplate": "{name} - 越野跑精英 | Ultrahub",
-      "descriptionTemplate": "查看越野跑精英 {name} 的完整資料。包括比賽成績、社交媒體、視頻和贊助商信息。"
+      "descriptionTemplate": "查看越野跑精英 {name} 的完整資料。包括比賽成績、社交媒體、視頻和贊助商信息。",
+      "notFoundTitle": "精英未找到 - Ultrahub",
+      "notFoundDescription": "未找到您請求的精英資料。"
     }
   },
   "home": {

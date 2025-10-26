@@ -79,7 +79,6 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
         <button
           onClick={toggleExpanded}
           className="bg-[var(--card-bg)]/80 backdrop-blur-sm border border-[var(--border)]/30 rounded-l-lg shadow-lg px-1 py-2 hover:bg-[var(--primary)]/10 transition-all duration-200 cursor-pointer"
-          title={isExpanded ? '收起' : '展开'}
         >
           {isExpanded ? (
             <ChevronRight className="w-3 h-3 text-[var(--foreground)]" />

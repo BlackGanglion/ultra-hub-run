@@ -2,6 +2,33 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import RunnerDetail from '@/components/runner/Detail';
 import { RunnerList } from '@database/runner';
+import type { Runner } from '@/types/runner';
+
+// Get display name with localized version if available
+function getDisplayName(runner: Runner): string {
+  const localeKeys: (keyof Runner)[] = [
+    'name:zh',
+    'name:zh-TW',
+    'name:ja',
+    'name:ko',
+    'name:es',
+    'name:pt',
+    'name:fr',
+    'name:de',
+    'name:ru',
+  ];
+
+  // Find the first localized name that exists
+  for (const key of localeKeys) {
+    const localizedName = runner[key];
+    if (localizedName && typeof localizedName === 'string') {
+      // Format: English Name (本地名称)
+      return `${runner.name} (${localizedName})`;
+    }
+  }
+
+  return runner.name;
+}
 
 export async function generateMetadata({
   params,
@@ -18,9 +45,11 @@ export async function generateMetadata({
     };
   }
 
+  const displayName = getDisplayName(runner);
+
   return {
-    title: `${runner.name} - Trail Running Elite | Ultrahub`,
-    description: `View ${runner.name}'s complete trail running profile from ${runner.nationality}. Find race results, social media links, videos, and sponsor information on Ultrahub.`,
+    title: `${displayName} - Trail Running Elite | Ultrahub`,
+    description: `View ${displayName}'s complete trail running profile from ${runner.nationality}. Find race results, social media links, videos, and sponsor information on Ultrahub.`,
   };
 }
 
@@ -48,10 +77,11 @@ export default async function RunnerDetailPage({ params }: { params: Promise<{ i
   ].filter((url): url is string => url !== null);
 
   // Build JSON-LD structured data
+  const displayName = getDisplayName(runner);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: runner.name,
+    name: displayName,
     nationality: {
       '@type': 'Country',
       name: runner.nationality,

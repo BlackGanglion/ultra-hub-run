@@ -52,6 +52,19 @@ export async function generateMetadata({
     description: `View ${displayName}'s complete trail running profile from ${runner.nationality}. Find race results, social media links, videos, and sponsor information on Ultrahub.`,
     alternates: {
       canonical: `https://ultrahub.run/runner/${id}`,
+      languages: {
+        zh: `https://ultrahub.run/runner/${id}`,
+        'zh-TW': `https://ultrahub.run/runner/${id}`,
+        en: `https://ultrahub.run/runner/${id}`,
+        es: `https://ultrahub.run/runner/${id}`,
+        pt: `https://ultrahub.run/runner/${id}`,
+        fr: `https://ultrahub.run/runner/${id}`,
+        de: `https://ultrahub.run/runner/${id}`,
+        ja: `https://ultrahub.run/runner/${id}`,
+        ko: `https://ultrahub.run/runner/${id}`,
+        ru: `https://ultrahub.run/runner/${id}`,
+        'x-default': `https://ultrahub.run/runner/${id}`,
+      },
     },
   };
 }

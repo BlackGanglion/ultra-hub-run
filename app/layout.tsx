@@ -20,6 +20,19 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: 'https://ultrahub.run',
+    languages: {
+      zh: 'https://ultrahub.run',
+      'zh-TW': 'https://ultrahub.run',
+      en: 'https://ultrahub.run',
+      es: 'https://ultrahub.run',
+      pt: 'https://ultrahub.run',
+      fr: 'https://ultrahub.run',
+      de: 'https://ultrahub.run',
+      ja: 'https://ultrahub.run',
+      ko: 'https://ultrahub.run',
+      ru: 'https://ultrahub.run',
+      'x-default': 'https://ultrahub.run',
+    },
   },
 };
 

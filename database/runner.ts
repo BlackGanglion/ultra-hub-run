@@ -2,7 +2,7 @@ import type { Runner } from '@/types/runner';
 
 export const RunnerList: Runner[] = [
   {
-    id: 'jim.walmsley',
+    id: 'jim-walmsley',
     name: 'Jim Walmsley',
     gender: 'Men',
     nationality: 'United States of america',
@@ -23,7 +23,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['Hoka', 'Wahoo'],
   },
   {
-    id: 'remi.bonnet',
+    id: 'remi-bonnet',
     name: 'Remi BONNET',
     gender: 'Men',
     nationality: 'Switzerland',
@@ -44,7 +44,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['RedBull', 'Salomon'],
   },
   {
-    id: 'kilian.jornet',
+    id: 'kilian-jornet',
     name: 'Kilian Jornet',
     gender: 'Men',
     nationality: 'Spain',
@@ -65,7 +65,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['NNormal', 'COROS'],
   },
   {
-    id: 'courtney.dauwalter',
+    id: 'courtney-dauwalter',
     name: 'Courtney DAUWALTER',
     gender: 'Women',
     nationality: 'United States of america',
@@ -86,7 +86,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['Salomon'],
   },
   {
-    id: 'katie.schide',
+    id: 'katie-schide',
     name: 'Katie SCHIDE',
     gender: 'Women',
     nationality: 'United States of america',
@@ -107,7 +107,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['On', 'Garmin'],
   },
   {
-    id: 'ruth.croft',
+    id: 'ruth-croft',
     name: 'Ruth CROFT',
     gender: 'Women',
     nationality: 'New Zealand',
@@ -128,7 +128,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['Adidas Terrex'],
   },
   {
-    id: 'tom.evans',
+    id: 'tom-evans',
     name: 'Tom Evans',
     gender: 'Men',
     nationality: 'United Kingdom',
@@ -149,7 +149,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['asics', 'RedBull'],
   },
   {
-    id: 'miao.yao',
+    id: 'miao-yao',
     name: 'Miao Yao',
     'name:zh': '姚妙',
     gender: 'Women',
@@ -171,7 +171,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['Salomon', 'Suunto'],
   },
   {
-    id: 'francois.dhaene',
+    id: 'francois-dhaene',
     name: "François D'Haene",
     gender: 'Men',
     nationality: 'France',
@@ -192,7 +192,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['Salomon'],
   },
   {
-    id: 'fuzhao.xiang',
+    id: 'fuzhao-xiang',
     name: 'Fuzhao XIANG',
     'name:zh': '向付召',
     gender: 'Women',
@@ -214,7 +214,7 @@ export const RunnerList: Runner[] = [
     sponsors: ['Hoka', 'Garmin'],
   },
   {
-    id: 'jonathan.albon',
+    id: 'jonathan-albon',
     name: 'Jonathan Albon',
     gender: 'Men',
     nationality: 'United Kingdom',

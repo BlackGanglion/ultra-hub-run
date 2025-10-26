@@ -50,7 +50,7 @@ export default function PerformanceLinks({ runner }: { runner: Runner }) {
 
   return (
     <div className="space-y-3">
-      <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('performance')}</h2>
+      <h2 className="text-2xl font-medium text-foreground">{t('performance')}</h2>
       <div className="grid grid-cols-2 gap-4">
         {availableLinks.map((platform) => {
           const url = runner[platform.key] as string;

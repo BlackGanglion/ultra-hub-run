@@ -101,7 +101,7 @@ export default function SocialMediaLinks({ runner }: { runner: Runner }) {
 
   return (
     <div className="space-y-3">
-      <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('socialMedia')}</h2>
+      <h2 className="text-2xl font-medium text-foreground">{t('socialMedia')}</h2>
       <div className="grid grid-cols-5 gap-3">
         {visiblePlatforms.map((platform) => {
           const url = runner[platform.key] as string | null;

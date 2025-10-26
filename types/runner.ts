@@ -22,6 +22,7 @@ export interface Runner {
   tiktok_url: string | null;
   wikipedia_url: string | null;
   linkedin_url: string | null;
+  substack_url: string | null;
   website_url: string | null;
   xiaohongshu_url: string | null;
   weibo_url: string | null;

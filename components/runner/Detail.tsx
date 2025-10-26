@@ -49,20 +49,18 @@ export default function RunnerDetail(props: { id: string }) {
         {/* Right - Basic Info */}
         <div className="flex flex-col gap-6">
           {/* Name */}
-          <h1 className="text-4xl sm:text-5xl font-bold text-[var(--foreground)]">
-            {localizedName}
-          </h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-foreground">{localizedName}</h1>
 
           {/* Nationality */}
           <div className="flex items-center gap-3">
             <CountryFlag countryName={runner.nationality} size="lg" />
-            <span className="text-xl text-[var(--foreground)]">{runner.nationality}</span>
+            <span className="text-xl text-foreground">{runner.nationality}</span>
           </div>
 
           {/* Sponsors */}
           {runner.sponsors.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-2xl font-medium text-[var(--foreground)]">{t('sponsors')}</h2>
+              <h2 className="text-2xl font-medium text-foreground">{t('sponsors')}</h2>
               <div className="grid grid-cols-4 gap-4">
                 {runner.sponsors.map((sponsor) => {
                   const sponsorInfo = SponsorList[sponsor];

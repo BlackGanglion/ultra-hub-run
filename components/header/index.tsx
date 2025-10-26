@@ -32,7 +32,7 @@ export default function IndexHeader() {
 
   return (
     <header
-      className={`sticky top-0 pointer-events-auto left-0 right-0 z-[50] w-full backdrop-blur-md bg-white/80 dark:bg-[#0a0e1a]/80 ${
+      className={`sticky top-0 pointer-events-auto left-0 right-0 z-50 w-full backdrop-blur-md bg-white/80 dark:bg-[#0a0e1a]/80 ${
         isScrolled ? 'border-b border-gray-200/20 dark:border-white/10' : ''
       }`}
     >

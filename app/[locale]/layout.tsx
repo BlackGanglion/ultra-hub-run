@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -16,44 +15,6 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-
-  // Validate locale
-  if (!routing.locales.includes(locale as SupportedLocale)) {
-    notFound();
-  }
-
-  return {
-    title: 'Ultrahub - Trail Running Elites Database',
-    description:
-      'Ultrahub is the definitive database of trail running elites from around the world. Find elite profiles, social media links, race videos, and podcast interviews all in one place.',
-    icons: {
-      icon: '/common/favicon.ico',
-    },
-    alternates: {
-      canonical: `https://ultrahub.run/${locale}`,
-      languages: {
-        zh: 'https://ultrahub.run/zh',
-        'zh-TW': 'https://ultrahub.run/zh-TW',
-        en: 'https://ultrahub.run/en',
-        es: 'https://ultrahub.run/es',
-        pt: 'https://ultrahub.run/pt',
-        fr: 'https://ultrahub.run/fr',
-        de: 'https://ultrahub.run/de',
-        ja: 'https://ultrahub.run/ja',
-        ko: 'https://ultrahub.run/ko',
-        ru: 'https://ultrahub.run/ru',
-        'x-default': 'https://ultrahub.run/en',
-      },
-    },
-  };
-}
-
 export default async function LocaleLayout({
   children,
   params,
@@ -64,7 +25,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   // Validate that the incoming `locale` parameter is valid
-  if (!routing.locales.includes(locale as any)) {
+  if (!routing.locales.includes(locale as SupportedLocale)) {
     notFound();
   }
 

@@ -1,4 +1,14 @@
 {
+  "seo": {
+    "home": {
+      "title": "Ultrahub - Trail Running Elites Database",
+      "description": "Ultrahub is the definitive database of trail running elites from around the world. Find elite profiles, social media links, race videos, and podcast interviews all in one place."
+    },
+    "runner": {
+      "titleTemplate": "{name} - Trail Running Elite | Ultrahub",
+      "descriptionTemplate": "View {name}'s complete trail running profile. Find race results, social media links, videos, and sponsor information on Ultrahub."
+    }
+  },
   "home": {
     "title": "Find Your Favorite Elite",
     "description": "Ultrahub is the definitive database of trail running elites from around the world.",

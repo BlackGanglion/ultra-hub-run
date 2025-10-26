@@ -4,6 +4,9 @@ import { setRequestLocale } from 'next-intl/server';
 import RunnerDetail from '@/components/runner/Detail';
 import { RunnerList } from '@database/runner';
 import type { Runner } from '@/types/runner';
+import type { SupportedLocale } from '@/i18n/routing';
+import { getRunnerMetadata } from '@/utils/metadata';
+import { getLocalizedRunnerName } from '@/utils/locale';
 
 // Get display name with localized version if available
 function getDisplayName(runner: Runner): string {
@@ -24,7 +27,7 @@ function getDisplayName(runner: Runner): string {
     const localizedName = runner[key];
     if (localizedName && typeof localizedName === 'string') {
       // Format: English Name (本地名称)
-      return `${runner.name} (${localizedName})`;
+      return localizedName;
     }
   }
 
@@ -46,28 +49,10 @@ export async function generateMetadata({
     };
   }
 
-  const displayName = getDisplayName(runner);
+  // Use localized name for the current locale
+  const localizedName = getLocalizedRunnerName(runner, locale);
 
-  return {
-    title: `${displayName} - Trail Running Elite | Ultrahub`,
-    description: `View ${displayName}'s complete trail running profile from ${runner.nationality}. Find race results, social media links, videos, and sponsor information on Ultrahub.`,
-    alternates: {
-      canonical: `https://ultrahub.run/${locale}/runner/${id}`,
-      languages: {
-        zh: `https://ultrahub.run/zh/runner/${id}`,
-        'zh-TW': `https://ultrahub.run/zh-TW/runner/${id}`,
-        en: `https://ultrahub.run/en/runner/${id}`,
-        es: `https://ultrahub.run/es/runner/${id}`,
-        pt: `https://ultrahub.run/pt/runner/${id}`,
-        fr: `https://ultrahub.run/fr/runner/${id}`,
-        de: `https://ultrahub.run/de/runner/${id}`,
-        ja: `https://ultrahub.run/ja/runner/${id}`,
-        ko: `https://ultrahub.run/ko/runner/${id}`,
-        ru: `https://ultrahub.run/ru/runner/${id}`,
-        'x-default': `https://ultrahub.run/en/runner/${id}`,
-      },
-    },
-  };
+  return getRunnerMetadata(locale as SupportedLocale, id, localizedName);
 }
 
 export default async function RunnerDetailPage({

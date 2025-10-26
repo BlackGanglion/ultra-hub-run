@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import LocaleProvider from '@/components/provider/LocaleProvider';
 import { ThemeProvider } from '@/components/provider/ThemeProvider';
-import zhMessages from '@/messages/zh.json';
+import enMessages from '@/messages/en.json';
 import IndexFooter from '@/components/footer';
 import IndexHeader from '@/components/header';
 import { inter, notoSansSC } from '@/utils/fonts';
@@ -26,7 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${inter.className} ${notoSansSC.className}`}>
         <GoogleAnalytics />
         <Analytics />
@@ -39,7 +39,7 @@ export default function RootLayout({
             storageKey="ultrahub-theme"
             disableTransitionOnChange={false}
           >
-            <LocaleProvider messages={zhMessages}>
+            <LocaleProvider messages={enMessages}>
               <main className="flex flex-col min-h-screen overflow-x-clip">
                 <IndexHeader />
                 {children}

@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 
 export default function NotFound() {
   const t = useTranslations('notFound');

@@ -8,7 +8,7 @@ import RunnerList from '@/components/runner/list';
 import AnchorNav from '@/components/anchor';
 import type { GroupByType } from '@/types/runner';
 
-export default function IndexPage() {
+export default function IndexPageClient() {
   const t = useTranslations('home');
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
   const [groupKeys, setGroupKeys] = useState<string[]>([]);

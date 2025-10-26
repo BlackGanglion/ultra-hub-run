@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo } from 'react';
-import Link from 'next/link';
+import { useMemo, useState, useEffect } from 'react';
 import Image from 'next/image';
+import { Link } from '@/i18n/routing';
 import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
 import { RunnerList } from '@database/runner';
@@ -16,10 +16,15 @@ interface SearchResultProps {
 }
 
 export default function SearchResult({ searchTerm }: SearchResultProps) {
+  const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const tRunner = useTranslations('runner');
   const tSearch = useTranslations('search');
   const locale = useLocale();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const searchResults = useMemo(() => {
     return searchRunners(RunnerList, searchTerm);
@@ -28,7 +33,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
   if (searchResults.length === 0) {
     return (
       <div className="max-w-5xl mx-auto py-12 sm:px-4">
-        <div className="text-center text-[var(--text-secondary)]">
+        <div className="text-center text-muted-foreground">
           <p className="text-lg">{tSearch('noResults', { searchTerm })}</p>
           <p className="text-sm mt-2">{tSearch('tryDifferent')}</p>
         </div>
@@ -39,7 +44,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
   return (
     <div className="max-w-5xl mx-auto py-8 sm:px-4">
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-[var(--foreground)]">
+        <h2 className="text-xl font-semibold text-foreground">
           {tSearch('foundResults', { count: searchResults.length })}
         </h2>
       </div>
@@ -80,7 +85,7 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
                       if (!sponsorInfo) return null;
 
                       const logoSrc =
-                        resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light;
+                        mounted && resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light;
 
                       return (
                         <a

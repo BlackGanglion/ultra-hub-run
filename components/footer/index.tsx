@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/i18n/routing';
 
 export default function IndexFooter() {
   const t = useTranslations('footer');
@@ -21,12 +21,12 @@ export default function IndexFooter() {
 
   return (
     <>
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-blue-400/60 dark:via-blue-500/40 to-transparent" />
+      <div className="h-px w-full bg-linear-to-r from-transparent via-blue-400/60 dark:via-blue-500/40 to-transparent" />
       <footer className="py-8 md:py-12">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             {/* Logo and Copyright Section - Left */}
-            <div className="flex-shrink-0 space-y-3">
+            <div className="shrink-0 space-y-3">
               <Link href="/" className="cursor-pointer block">
                 <Image
                   src={logoSrc}

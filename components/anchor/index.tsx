@@ -16,11 +16,13 @@ interface AnchorNavProps {
 }
 
 export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
+  const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const [isExpanded, setIsExpanded] = useState(true);
 
   // 从 localStorage 加载展开状态
   useEffect(() => {
+    setMounted(true);
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved !== null) {
       setIsExpanded(saved === 'true');
@@ -56,7 +58,9 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
     if (groupBy === 'sponsor' && SponsorList[key]) {
       return (
         <Image
-          src={resolvedTheme === 'dark' ? SponsorList[key]?.dark : SponsorList[key]?.light}
+          src={
+            mounted && resolvedTheme === 'dark' ? SponsorList[key]?.dark : SponsorList[key]?.light
+          }
           alt={key}
           width={40}
           height={40}

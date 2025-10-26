@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import Image from 'next/image';
+import { Link } from '@/i18n/routing';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import LanguageSwitcher from '@/components/languageSwitcher';

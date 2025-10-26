@@ -1,9 +1,10 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { Listbox, ListboxButton, ListboxOptions, ListboxOption } from '@headlessui/react';
 import { ChevronDown, Check } from 'lucide-react';
+import { useRouter, usePathname } from '@/i18n/routing';
 import { SupportedLocale } from '@/utils/locale';
 
 const locales = [
@@ -22,30 +23,36 @@ const locales = [
 export default function LanguageSwitcher() {
   const t = useTranslations('language');
   const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isPending, startTransition] = useTransition();
   const [isChanging, setIsChanging] = useState(false);
 
-  const changeLocale = async (newLocale: SupportedLocale) => {
-    if (newLocale === locale || isChanging) return;
+  const changeLocale = (newLocale: SupportedLocale) => {
+    if (newLocale === locale || isChanging || isPending) return;
 
     setIsChanging(true);
 
-    // 调用全局的语言切换函数
-    if ((window as any).__changeLocale) {
-      await (window as any).__changeLocale(newLocale);
-    }
+    // Update the cookie for future requests
+    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
 
-    setIsChanging(false);
+    // Navigate to the new locale
+    startTransition(() => {
+      router.replace(pathname, { locale: newLocale });
+    });
   };
 
   const currentLocale = locales.find((l) => l.code === locale) || locales[0];
 
+  const isDisabled = isChanging || isPending;
+
   return (
-    <Listbox value={locale as SupportedLocale} onChange={changeLocale} disabled={isChanging}>
+    <Listbox value={locale as SupportedLocale} onChange={changeLocale} disabled={isDisabled}>
       <div className="relative">
         <ListboxButton className="relative w-full px-2 py-1.5 rounded-md bg-gray-100 hover:bg-gray-200 dark:bg-white/5 dark:hover:bg-white/10 text-gray-900 dark:text-white text-sm transition-all disabled:opacity-50 cursor-pointer border border-gray-300 hover:border-gray-400 dark:border-white/10 dark:hover:border-white/20 flex items-center gap-1.5 min-w-[90px] backdrop-blur-sm">
           <span className="flex-1 text-left truncate text-xs font-medium">{t(locale)}</span>
           <ChevronDown
-            className={`w-3 h-3 transition-all ${isChanging ? 'opacity-50 animate-pulse' : 'opacity-70'}`}
+            className={`w-3 h-3 transition-all ${isDisabled ? 'opacity-50 animate-pulse' : 'opacity-70'}`}
             aria-hidden="true"
           />
         </ListboxButton>

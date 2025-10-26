@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
 import RunnerDetail from '@/components/runner/Detail';
 import { RunnerList } from '@database/runner';
 import type { Runner } from '@/types/runner';
@@ -33,9 +34,9 @@ function getDisplayName(runner: Runner): string {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ locale: string; id: string }>;
 }): Promise<Metadata> {
-  const { id } = await params;
+  const { locale, id } = await params;
   const runner = RunnerList.find((r) => r.id === id);
 
   if (!runner) {
@@ -51,26 +52,31 @@ export async function generateMetadata({
     title: `${displayName} - Trail Running Elite | Ultrahub`,
     description: `View ${displayName}'s complete trail running profile from ${runner.nationality}. Find race results, social media links, videos, and sponsor information on Ultrahub.`,
     alternates: {
-      canonical: `https://ultrahub.run/runner/${id}`,
+      canonical: `https://ultrahub.run/${locale}/runner/${id}`,
       languages: {
-        zh: `https://ultrahub.run/runner/${id}`,
-        'zh-TW': `https://ultrahub.run/runner/${id}`,
-        en: `https://ultrahub.run/runner/${id}`,
-        es: `https://ultrahub.run/runner/${id}`,
-        pt: `https://ultrahub.run/runner/${id}`,
-        fr: `https://ultrahub.run/runner/${id}`,
-        de: `https://ultrahub.run/runner/${id}`,
-        ja: `https://ultrahub.run/runner/${id}`,
-        ko: `https://ultrahub.run/runner/${id}`,
-        ru: `https://ultrahub.run/runner/${id}`,
-        'x-default': `https://ultrahub.run/runner/${id}`,
+        zh: `https://ultrahub.run/zh/runner/${id}`,
+        'zh-TW': `https://ultrahub.run/zh-TW/runner/${id}`,
+        en: `https://ultrahub.run/en/runner/${id}`,
+        es: `https://ultrahub.run/es/runner/${id}`,
+        pt: `https://ultrahub.run/pt/runner/${id}`,
+        fr: `https://ultrahub.run/fr/runner/${id}`,
+        de: `https://ultrahub.run/de/runner/${id}`,
+        ja: `https://ultrahub.run/ja/runner/${id}`,
+        ko: `https://ultrahub.run/ko/runner/${id}`,
+        ru: `https://ultrahub.run/ru/runner/${id}`,
+        'x-default': `https://ultrahub.run/en/runner/${id}`,
       },
     },
   };
 }
 
-export default async function RunnerDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function RunnerDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; id: string }>;
+}) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
 
   // Check if runner exists
   const runner = RunnerList.find((r) => r.id === id);
@@ -103,7 +109,7 @@ export default async function RunnerDetailPage({ params }: { params: Promise<{ i
       name: runner.nationality,
     },
     jobTitle: 'Professional Trail Runner',
-    url: `https://ultrahub.run/runner/${runner.id}`,
+    url: `https://ultrahub.run/${locale}/runner/${runner.id}`,
     ...(sameAs.length > 0 && { sameAs }),
     ...(runner.sponsors.length > 0 && {
       affiliation: runner.sponsors.map((sponsor) => ({

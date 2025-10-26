@@ -1,6 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { RunnerList } from '@database/runner';
 import { SponsorList } from '@database/sponsor';
@@ -13,10 +14,15 @@ import PromoVideo from './PromoVideo';
 import PostcardVideo from './PostcardVideo';
 
 export default function RunnerDetail(props: { id: string }) {
+  const [mounted, setMounted] = useState(false);
   const locale = useLocale();
   const t = useTranslations('runnerDetail');
   const { resolvedTheme } = useTheme();
   const runner = RunnerList.find((r) => r.id === props.id);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // This should not happen as we check in the page component
   if (!runner) {
@@ -71,7 +77,9 @@ export default function RunnerDetail(props: { id: string }) {
                       className="group block aspect-square p-2 rounded-lg hover:scale-110 hover:shadow-xl transition-all duration-300"
                     >
                       <Image
-                        src={resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light}
+                        src={
+                          mounted && resolvedTheme === 'dark' ? sponsorInfo.dark : sponsorInfo.light
+                        }
                         alt={sponsor}
                         width={120}
                         height={120}

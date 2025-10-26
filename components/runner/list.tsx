@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import { Link } from '@/i18n/routing';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
@@ -17,10 +17,15 @@ interface RunnerListProps {
 }
 
 export default function Runners({ onGroupChange }: RunnerListProps = {}) {
+  const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const t = useTranslations('runner');
   const locale = useLocale();
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // 分组逻辑
   const groupedRunners = useMemo(() => {
@@ -159,7 +164,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                 >
                   <Image
                     src={
-                      resolvedTheme === 'dark'
+                      mounted && resolvedTheme === 'dark'
                         ? SponsorList[groupKey]?.dark
                         : SponsorList[groupKey]?.light
                     }

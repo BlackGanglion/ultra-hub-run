@@ -1,4 +1,16 @@
 {
+  "seo": {
+    "home": {
+      "title": "Ultrahub - トレイルランニングエリートデータベース",
+      "description": "Ultrahubは、世界中のトレイルランニングエリートの決定版データベースです。エリートのプロフィール、ソーシャルメディアリンク、レース動画、ポッドキャストインタビューを一箇所で検索できます。"
+    },
+    "runner": {
+      "titleTemplate": "{name} - トレイルランニングエリート | Ultrahub",
+      "descriptionTemplate": "トレイルランニングエリート {name} の完全なプロフィールをご覧ください。レース結果、ソーシャルメディアリンク、動画、スポンサー情報をUltrahubで見つけましょう。",
+      "notFoundTitle": "ランナーが見つかりません - Ultrahub",
+      "notFoundDescription": "お探しのランナープロフィールは見つかりませんでした。"
+    }
+  },
   "home": {
     "title": "お気に入りのエリートを見つけよう",
     "description": "Ultrahubは、世界中のトレイルランニングエリートの決定版データベースです。",

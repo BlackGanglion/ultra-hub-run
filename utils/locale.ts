@@ -13,7 +13,7 @@ export const supportedLocales = [
   'ru',
 ] as const;
 export type SupportedLocale = (typeof supportedLocales)[number];
-export const defaultLocale: SupportedLocale = 'zh';
+export const defaultLocale: SupportedLocale = 'en';
 
 /**
  * 检测浏览器/系统语言

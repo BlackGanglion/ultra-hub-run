@@ -31,6 +31,8 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-card: var(--card-bg);
+  --color-border: var(--border);
+  --color-muted-foreground: var(--text-secondary);
 }
 
 body {

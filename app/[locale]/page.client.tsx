@@ -8,7 +8,7 @@ import RunnerList from '@/components/runner/list';
 import AnchorNav from '@/components/anchor';
 import type { GroupByType } from '@/types/runner';
 
-export default function IndexPage() {
+export default function IndexPageClient() {
   const t = useTranslations('home');
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
   const [groupKeys, setGroupKeys] = useState<string[]>([]);
@@ -20,7 +20,7 @@ export default function IndexPage() {
   }, []);
 
   return (
-    <div className="flex-grow">
+    <div className="grow">
       {/** 题头 */}
       <div className="mx-auto w-full pb-6 pt-6 md:pb-0 md:pt-10 lg:pt-[42px]">
         <div className="mx-auto flex max-w-7xl flex-col items-center text-center md:mb-8 lg:mb-12">

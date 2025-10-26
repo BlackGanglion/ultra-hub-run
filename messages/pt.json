@@ -1,4 +1,16 @@
 {
+  "seo": {
+    "home": {
+      "title": "Ultrahub - Banco de Dados de Atletas de Elite de Trail Running",
+      "description": "Ultrahub é o banco de dados definitivo de atletas de elite de trail running de todo o mundo. Encontre perfis de atletas de elite, links de mídia social, vídeos de corrida e entrevistas de podcast em um só lugar."
+    },
+    "runner": {
+      "titleTemplate": "{name} - Atleta de Elite de Trail Running | Ultrahub",
+      "descriptionTemplate": "Veja o perfil completo de trail running de {name}. Encontre resultados de corridas, links de mídia social, vídeos e informações de patrocinadores no Ultrahub.",
+      "notFoundTitle": "Atleta de Elite Não Encontrado - Ultrahub",
+      "notFoundDescription": "O perfil de atleta de elite solicitado não foi encontrado."
+    }
+  },
   "home": {
     "title": "Encontre Seu Atleta de Elite Favorito",
     "description": "Ultrahub é o banco de dados definitivo de atletas de elite de trail running de todo o mundo.",

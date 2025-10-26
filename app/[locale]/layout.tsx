@@ -1,0 +1,64 @@
+import { notFound } from 'next/navigation';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
+import { ThemeProvider } from '@/components/provider/ThemeProvider';
+import IndexFooter from '@/components/footer';
+import IndexHeader from '@/components/header';
+import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
+import { routing } from '@/i18n/routing';
+import { SupportedLocale } from '@/i18n/routing';
+import { inter, notoSansSC } from '@/utils/fonts';
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
+}>) {
+  const { locale } = await params;
+
+  // Validate that the incoming `locale` parameter is valid
+  if (!routing.locales.includes(locale as SupportedLocale)) {
+    notFound();
+  }
+
+  // Enable static rendering
+  setRequestLocale(locale);
+
+  // Get messages for the locale
+  const messages = await getMessages();
+
+  return (
+    <html lang={locale} suppressHydrationWarning>
+      <body className={`${inter.className} ${notoSansSC.className}`}>
+        <GoogleAnalytics />
+        <Analytics />
+        <SpeedInsights />
+        <div className="mx-auto w-full px-4 md:px-12">
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            storageKey="ultrahub-theme"
+            disableTransitionOnChange={false}
+          >
+            <NextIntlClientProvider locale={locale} messages={messages}>
+              <main className="flex flex-col min-h-screen overflow-x-clip">
+                <IndexHeader />
+                {children}
+                <IndexFooter />
+              </main>
+            </NextIntlClientProvider>
+          </ThemeProvider>
+        </div>
+      </body>
+    </html>
+  );
+}

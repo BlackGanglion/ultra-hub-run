@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
+import { Link } from '@/i18n/routing';
 import { ChevronDown } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
@@ -17,10 +17,15 @@ interface RunnerListProps {
 }
 
 export default function Runners({ onGroupChange }: RunnerListProps = {}) {
+  const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const t = useTranslations('runner');
   const locale = useLocale();
   const [groupBy, setGroupBy] = useState<GroupByType>('alphabet');
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // 分组逻辑
   const groupedRunners = useMemo(() => {
@@ -81,7 +86,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
         <div className="sm:hidden flex items-center justify-end gap-3">
           <label
             htmlFor="sort-select"
-            className="text-sm font-semibold text-[var(--foreground)] whitespace-nowrap"
+            className="text-sm font-semibold text-foreground whitespace-nowrap"
           >
             {t('sortBy')}
           </label>
@@ -90,25 +95,25 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
               id="sort-select"
               value={groupBy}
               onChange={(e) => setGroupBy(e.target.value as GroupByType)}
-              className="w-full px-3 py-1.5 pr-8 rounded-lg bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] focus:border-[var(--primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]/20 text-sm transition-all duration-300 appearance-none cursor-pointer"
+              className="w-full px-3 py-1.5 pr-8 rounded-lg bg-card text-foreground border border-border focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm transition-all duration-300 appearance-none cursor-pointer"
             >
               <option value="alphabet">{t('sortByAlphabet')}</option>
               <option value="country">{t('sortByCountry')}</option>
               <option value="sponsor">{t('sortBySponsor')}</option>
             </select>
-            <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--foreground)] pointer-events-none" />
+            <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground pointer-events-none" />
           </div>
         </div>
 
         {/* 大屏显示按钮组 */}
         <div className="hidden sm:flex flex-wrap items-center justify-end gap-3">
-          <h2 className="text-lg font-semibold text-[var(--foreground)]">{t('sortBy')}</h2>
+          <h2 className="text-lg font-semibold text-foreground">{t('sortBy')}</h2>
           <button
             onClick={() => setGroupBy('alphabet')}
             className={`px-4 py-2 rounded-lg font-medium text-sm transition-all cursor-pointer duration-300 ${
               groupBy === 'alphabet'
-                ? 'bg-[var(--primary)] text-white shadow-md'
-                : 'bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]'
+                ? 'bg-primary text-white shadow-md'
+                : 'bg-card text-foreground border border-border hover:border-primary'
             }`}
           >
             {t('sortByAlphabet')}
@@ -117,8 +122,8 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
             onClick={() => setGroupBy('country')}
             className={`px-4 py-2 rounded-lg font-medium text-sm transition-all cursor-pointer duration-300 ${
               groupBy === 'country'
-                ? 'bg-[var(--primary)] text-white shadow-md'
-                : 'bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]'
+                ? 'bg-primary text-white shadow-md'
+                : 'bg-card text-foreground border border-border hover:border-primary'
             }`}
           >
             {t('sortByCountry')}
@@ -127,8 +132,8 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
             onClick={() => setGroupBy('sponsor')}
             className={`px-4 py-2 rounded-lg font-medium text-sm transition-all cursor-pointer duration-300 ${
               groupBy === 'sponsor'
-                ? 'bg-[var(--primary)] text-white shadow-md'
-                : 'bg-[var(--card-bg)] text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--primary)]'
+                ? 'bg-primary text-white shadow-md'
+                : 'bg-card text-foreground border border-border hover:border-primary'
             }`}
           >
             {t('sortBySponsor')}
@@ -142,11 +147,11 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
           <div
             key={groupKey}
             id={`group-${groupKey}`}
-            className="flex items-start gap-6 mb-4 border-b border-[var(--border)]/30 pb-4 scroll-mt-20"
+            className="flex items-start gap-6 mb-4 border-b border-border/30 pb-4 scroll-mt-20"
           >
             {/* Group Letter or Flag */}
             <div
-              className={`flex-shrink-0 flex items-center justify-center ${groupBy === 'sponsor' ? 'w-16 sm:w-32' : 'w-12'}`}
+              className={`shrink-0 flex items-center justify-center ${groupBy === 'sponsor' ? 'w-16 sm:w-32' : 'w-12'}`}
             >
               {groupBy === 'country' ? (
                 <CountryFlag countryName={groupKey} size="lg" />
@@ -159,7 +164,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                 >
                   <Image
                     src={
-                      resolvedTheme === 'dark'
+                      mounted && resolvedTheme === 'dark'
                         ? SponsorList[groupKey]?.dark
                         : SponsorList[groupKey]?.light
                     }
@@ -170,7 +175,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                   />
                 </a>
               ) : (
-                <h2 className="text-4xl font-bold text-[var(--text-secondary)]/40">{groupKey}</h2>
+                <h2 className="text-4xl font-bold text-muted-foreground/40">{groupKey}</h2>
               )}
             </div>
 
@@ -187,7 +192,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                       {/* Mobile Layout - Horizontal */}
                       <div className="flex sm:hidden items-center gap-3">
                         {/* Avatar */}
-                        <div className="w-16 h-16 flex-shrink-0 overflow-hidden rounded-lg bg-gray-100">
+                        <div className="w-16 h-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
                           <Image
                             src={`/runner/${runner.id}/avatar.jpg`}
                             alt={runner.name}
@@ -199,19 +204,17 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
 
                         {/* Name and Flag - Allow text wrapping */}
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-base text-[var(--foreground)]">
-                            {localizedName}
-                          </h3>
+                          <h3 className="font-bold text-base text-foreground">{localizedName}</h3>
                           <div className="flex items-center gap-2 mt-1">
                             <CountryFlag countryName={runner.nationality} />
                           </div>
                         </div>
 
                         {/* Discover More Button */}
-                        <div className="flex-shrink-0 flex items-center">
+                        <div className="shrink-0 flex items-center">
                           <Link
                             href={`/runner/${runner.id}`}
-                            className="text-[10px] font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
+                            className="text-[10px] font-light cursor-pointer text-foreground border-b border-foreground pb-0.5 hover:text-primary hover:border-primary transition-colors duration-300 uppercase tracking-wide whitespace-nowrap"
                           >
                             {t('discoverMore')}
                           </Link>
@@ -234,7 +237,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                         {/* Name and Flag Row */}
                         <div className="flex items-center justify-between mb-1">
                           <h3
-                            className={`font-bold text-[var(--foreground)] flex-1 ${
+                            className={`font-bold text-foreground flex-1 ${
                               localizedName.length > 18
                                 ? 'text-sm'
                                 : localizedName.length > 15
@@ -244,7 +247,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                           >
                             {localizedName}
                           </h3>
-                          <div className="flex-shrink-0 ml-2">
+                          <div className="shrink-0 ml-2">
                             <CountryFlag countryName={runner.nationality} />
                           </div>
                         </div>
@@ -252,7 +255,7 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                         {/* Discover More Button */}
                         <Link
                           href={`/runner/${runner.id}`}
-                          className="text-xs font-light cursor-pointer text-[var(--foreground)] border-b-1 border-[var(--foreground)] pb-0.5 hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors duration-300 uppercase tracking-wide"
+                          className="text-xs font-light cursor-pointer text-foreground border-b border-foreground pb-0.5 hover:text-primary hover:border-primary transition-colors duration-300 uppercase tracking-wide"
                         >
                           {t('discoverMore')}
                         </Link>

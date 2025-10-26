@@ -1,20 +1,8 @@
+import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
-import LocaleProvider from '@/components/provider/LocaleProvider';
-import { ThemeProvider } from '@/components/provider/ThemeProvider';
-import zhMessages from '@/messages/zh.json';
-import IndexFooter from '@/components/footer';
-import IndexHeader from '@/components/header';
-import { inter, notoSansSC } from '@/utils/fonts';
-import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/next';
-
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ultrahub - Trail Running Elites Database',
-  description:
-    'Ultrahub is the definitive database of trail running elites from around the world. Find elite profiles, social media links, race videos, and podcast interviews all in one place.',
   icons: {
     icon: '/common/favicon.ico',
   },
@@ -23,32 +11,7 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
-  return (
-    <html suppressHydrationWarning>
-      <body className={`${inter.className} ${notoSansSC.className}`}>
-        <GoogleAnalytics />
-        <Analytics />
-        <SpeedInsights />
-        <div className="mx-auto w-full px-4 md:px-12">
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            storageKey="ultrahub-theme"
-            disableTransitionOnChange={false}
-          >
-            <LocaleProvider messages={zhMessages}>
-              <main className="flex flex-col min-h-screen overflow-x-clip">
-                <IndexHeader />
-                {children}
-                <IndexFooter />
-              </main>
-            </LocaleProvider>
-          </ThemeProvider>
-        </div>
-      </body>
-    </html>
-  );
+  return children;
 }

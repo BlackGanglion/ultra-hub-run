@@ -1,4 +1,16 @@
 {
+  "seo": {
+    "home": {
+      "title": "Ultrahub - 越野跑精英数据库",
+      "description": "Ultrahub 是全球越野跑精英的权威数据库。在这里查找精英信息、社媒链接、比赛视频和播客访谈。"
+    },
+    "runner": {
+      "titleTemplate": "{name} - 越野跑精英 | Ultrahub",
+      "descriptionTemplate": "查看越野跑精英 {name} 的完整资料。包括比赛成绩、社交媒体、视频和赞助商信息。",
+      "notFoundTitle": "精英未找到 - Ultrahub",
+      "notFoundDescription": "未找到您请求的精英资料。"
+    }
+  },
   "home": {
     "title": "寻找你最喜爱的越野跑精英",
     "description": "Ultrahub 是全球精英越野跑精英的权威数据库。",

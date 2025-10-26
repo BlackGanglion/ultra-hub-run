@@ -16,11 +16,13 @@ interface AnchorNavProps {
 }
 
 export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
+  const [mounted, setMounted] = useState(false);
   const { resolvedTheme } = useTheme();
   const [isExpanded, setIsExpanded] = useState(true);
 
   // 从 localStorage 加载展开状态
   useEffect(() => {
+    setMounted(true);
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved !== null) {
       setIsExpanded(saved === 'true');
@@ -56,7 +58,9 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
     if (groupBy === 'sponsor' && SponsorList[key]) {
       return (
         <Image
-          src={resolvedTheme === 'dark' ? SponsorList[key]?.dark : SponsorList[key]?.light}
+          src={
+            mounted && resolvedTheme === 'dark' ? SponsorList[key]?.dark : SponsorList[key]?.light
+          }
           alt={key}
           width={40}
           height={40}
@@ -78,21 +82,21 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
         {/* 展开/收起按钮 */}
         <button
           onClick={toggleExpanded}
-          className="bg-[var(--card-bg)]/80 backdrop-blur-sm border border-[var(--border)]/30 rounded-l-lg shadow-lg px-1 py-2 hover:bg-[var(--primary)]/10 transition-all duration-200 cursor-pointer"
-          title={isExpanded ? '收起' : '展开'}
+          className="bg-card/80 backdrop-blur-sm border border-border/30 rounded-l-lg shadow-lg px-1 py-2 hover:bg-primary/10 transition-all duration-200 cursor-pointer"
         >
           {isExpanded ? (
-            <ChevronRight className="w-3 h-3 text-[var(--foreground)]" />
+            <ChevronRight className="w-3 h-3 text-foreground" />
           ) : (
-            <ChevronLeft className="w-3 h-3 text-[var(--foreground)]" />
+            <ChevronLeft className="w-3 h-3 text-foreground" />
           )}
         </button>
 
         {/* 锚点列表面板 */}
         <div
-          className={`bg-[var(--card-bg)]/80 backdrop-blur-sm border-y border-l border-[var(--border)]/30 shadow-lg transition-all duration-300 overflow-hidden ${
+          className={`bg-card/80 backdrop-blur-sm border-y border-l border-border/30 shadow-lg transition-all duration-300 overflow-hidden ${
             isExpanded ? 'max-w-[200px] p-1.5 mr-2 lg:mr-3 rounded-l-lg' : 'max-w-0 p-0'
           }`}
+          aria-label="Toggle anchor navigation"
         >
           <div className="flex flex-col gap-0.5 max-h-[80vh] overflow-y-auto">
             {groupKeys.map((key) => (
@@ -102,12 +106,12 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
                 title={key}
                 className={`
                   cursor-pointer rounded transition-all duration-200
-                  hover:bg-[var(--primary)]/10
+                  hover:bg-primary/10
                   flex items-center justify-center
                   whitespace-nowrap
                   ${
                     groupBy === 'alphabet'
-                      ? 'px-2.5 py-1 min-w-[28px] text-xs font-medium text-[var(--foreground)]'
+                      ? 'px-2.5 py-1 min-w-[28px] text-xs font-medium text-foreground'
                       : groupBy === 'sponsor'
                         ? 'p-1.5 min-w-[48px] min-h-[48px]'
                         : 'p-1.5 min-w-[36px] min-h-[36px]'

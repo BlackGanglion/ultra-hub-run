@@ -1,4 +1,16 @@
 {
+  "seo": {
+    "home": {
+      "title": "Ultrahub - Base de Datos de Élites de Trail Running",
+      "description": "Ultrahub es la base de datos definitiva de élites de trail running de todo el mundo. Encuentra perfiles de élites, enlaces de redes sociales, videos de carreras y entrevistas de podcast en un solo lugar."
+    },
+    "runner": {
+      "titleTemplate": "{name} - Élite de Trail Running | Ultrahub",
+      "descriptionTemplate": "Ver el perfil completo de trail running de {name}. Encuentra resultados de carreras, enlaces de redes sociales, videos e información de patrocinadores en Ultrahub.",
+      "notFoundTitle": "Élite No Encontrado - Ultrahub",
+      "notFoundDescription": "No se pudo encontrar el perfil de élite solicitado."
+    }
+  },
   "home": {
     "title": "Encuentra Tu Élite Favorito",
     "description": "Ultrahub es la base de datos definitiva de élites de trail running de todo el mundo.",

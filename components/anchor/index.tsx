@@ -96,6 +96,7 @@ export default function AnchorNav({ groupBy, groupKeys }: AnchorNavProps) {
           className={`bg-card/80 backdrop-blur-sm border-y border-l border-border/30 shadow-lg transition-all duration-300 overflow-hidden ${
             isExpanded ? 'max-w-[200px] p-1.5 mr-2 lg:mr-3 rounded-l-lg' : 'max-w-0 p-0'
           }`}
+          aria-label="Toggle anchor navigation"
         >
           <div className="flex flex-col gap-0.5 max-h-[80vh] overflow-y-auto">
             {groupKeys.map((key) => (

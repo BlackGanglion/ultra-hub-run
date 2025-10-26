@@ -3,36 +3,9 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import RunnerDetail from '@/components/runner/Detail';
 import { RunnerList } from '@database/runner';
-import type { Runner } from '@/types/runner';
 import type { SupportedLocale } from '@/i18n/routing';
 import { getRunnerMetadata } from '@/utils/metadata';
 import { getLocalizedRunnerName } from '@/utils/locale';
-
-// Get display name with localized version if available
-function getDisplayName(runner: Runner): string {
-  const localeKeys: (keyof Runner)[] = [
-    'name:zh',
-    'name:zh-TW',
-    'name:ja',
-    'name:ko',
-    'name:es',
-    'name:pt',
-    'name:fr',
-    'name:de',
-    'name:ru',
-  ];
-
-  // Find the first localized name that exists
-  for (const key of localeKeys) {
-    const localizedName = runner[key];
-    if (localizedName && typeof localizedName === 'string') {
-      // Format: English Name (本地名称)
-      return localizedName;
-    }
-  }
-
-  return runner.name;
-}
 
 export async function generateMetadata({
   params,
@@ -86,11 +59,11 @@ export default async function RunnerDetailPage({
   ].filter((url): url is string => url !== null);
 
   // Build JSON-LD structured data
-  const displayName = getDisplayName(runner);
+  const localizedName = getLocalizedRunnerName(runner, locale);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: displayName,
+    name: localizedName,
     nationality: {
       '@type': 'Country',
       name: runner.nationality,

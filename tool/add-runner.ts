@@ -1,20 +1,27 @@
-#!/usr/bin/env node
+#!/usr/bin/env tsx
 
 /**
  * Interactive CLI tool to add a new runner to the database
- * Usage: node tool/add-runner.js
+ * Usage: tsx tool/add-runner.ts
  */
 
-const fs = require('fs');
-const path = require('path');
-const { input, select, confirm } = require('@inquirer/prompts');
-const chalk = require('chalk');
-const ora = require('ora');
-const fetch = require('node-fetch');
-const tinify = require('tinify');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { input, select, confirm, checkbox } from '@inquirer/prompts';
+import chalk from 'chalk';
+import ora from 'ora';
+import fetch from 'node-fetch';
+import tinify from 'tinify';
+import { SponsorList } from '@/database/sponsor';
+import type { Runner } from '@/types/runner';
+
+// Get __dirname equivalent in ESM
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Helper function to generate ID from name
-function generateId(name) {
+function generateId(name: string): string {
   return name
     .toLowerCase()
     .replace(/[^\w\s-]/g, '') // Remove special characters
@@ -24,7 +31,7 @@ function generateId(name) {
 }
 
 // Validate URL format
-function validateUrl(url, required = false) {
+function validateUrl(url: string, required = false): string | true {
   if (!url || url.trim() === '') {
     return required ? 'URL is required' : true;
   }
@@ -37,7 +44,7 @@ function validateUrl(url, required = false) {
 }
 
 // Validate non-empty string
-function validateRequired(value) {
+function validateRequired(value: string): string | true {
   if (!value || value.trim() === '') {
     return 'This field is required';
   }
@@ -45,7 +52,7 @@ function validateRequired(value) {
 }
 
 // Download image from URL
-async function downloadImage(url, outputPath) {
+async function downloadImage(url: string, outputPath: string): Promise<number> {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Failed to download image: ${response.statusText}`);
@@ -56,7 +63,15 @@ async function downloadImage(url, outputPath) {
 }
 
 // Compress image using TinyPNG
-async function compressImage(inputPath, outputPath, apiKey) {
+async function compressImage(
+  inputPath: string,
+  outputPath: string,
+  apiKey: string
+): Promise<{
+  originalSize: number;
+  compressedSize: number;
+  compressionRatio: string;
+}> {
   tinify.key = apiKey;
 
   const source = tinify.fromFile(inputPath);
@@ -75,14 +90,14 @@ async function compressImage(inputPath, outputPath, apiKey) {
 }
 
 // Format file size
-function formatFileSize(bytes) {
+function formatFileSize(bytes: number): string {
   if (bytes < 1024) return bytes + ' B';
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(2) + ' KB';
   return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
 }
 
 // Load TinyPNG API key from .env file
-function loadApiKey() {
+function loadApiKey(): string | null {
   const envPath = path.join(__dirname, '.env');
   if (fs.existsSync(envPath)) {
     const envContent = fs.readFileSync(envPath, 'utf-8');
@@ -95,27 +110,13 @@ function loadApiKey() {
 }
 
 // Save API key to .env file
-function saveApiKey(apiKey) {
+function saveApiKey(apiKey: string): void {
   const envPath = path.join(__dirname, '.env');
   fs.writeFileSync(envPath, `TINYPNG_API_KEY=${apiKey}\n`, 'utf-8');
 }
 
-// Common country suggestions
-const commonCountries = [
-  'China',
-  'United States of america',
-  'United Kingdom',
-  'France',
-  'Spain',
-  'Italy',
-  'Switzerland',
-  'Japan',
-  'New Zealand',
-  'Other (type manually)',
-];
-
 // Main function
-async function main() {
+async function main(): Promise<void> {
   console.log(chalk.bold.cyan('\n╔════════════════════════════╗'));
   console.log(chalk.bold.cyan('║   Add New Runner to DB     ║'));
   console.log(chalk.bold.cyan('╚════════════════════════════╝\n'));
@@ -135,39 +136,15 @@ async function main() {
     const gender = await select({
       message: 'Gender:',
       choices: [
-        { name: '👨 Men', value: 'Men' },
-        { name: '👩 Women', value: 'Women' },
+        { name: '👨 Men', value: 'Men' as const },
+        { name: '👩 Women', value: 'Women' as const },
       ],
     });
 
-    const nationalityChoice = await select({
-      message: 'Nationality:',
-      choices: commonCountries.map((country) => ({
-        name: country,
-        value: country,
-      })),
+    const nationality = await input({
+      message: 'Nationality (e.g., China, United States of america):',
+      validate: validateRequired,
     });
-
-    let nationality = nationalityChoice;
-    if (nationalityChoice === 'Other (type manually)') {
-      nationality = await input({
-        message: 'Enter nationality:',
-        validate: validateRequired,
-      });
-    }
-
-    // Optional: Chinese name
-    const addChineseName = await confirm({
-      message: 'Add Chinese name?',
-      default: false,
-    });
-
-    let nameZh = null;
-    if (addChineseName) {
-      nameZh = await input({
-        message: 'Chinese name (中文名):',
-      });
-    }
 
     // URLs Section
     console.log(chalk.bold.yellow('\n🔗 URLs\n'));
@@ -243,28 +220,17 @@ async function main() {
     // Sponsors
     console.log(chalk.bold.yellow('\n🏢 Sponsors\n'));
 
-    const addSponsors = await confirm({
-      message: 'Add sponsors?',
-      default: false,
+    const sponsorNames = Object.keys(SponsorList);
+    const sponsors = await checkbox({
+      message: 'Select sponsors (use space to select, enter to confirm):',
+      choices: sponsorNames.map((name) => ({
+        name,
+        value: name,
+      })),
     });
 
-    let sponsors = [];
-    if (addSponsors) {
-      const sponsorsInput = await input({
-        message: 'Enter sponsors (comma-separated):',
-        default: '',
-      });
-
-      if (sponsorsInput.trim()) {
-        sponsors = sponsorsInput
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean);
-      }
-    }
-
     // Build runner object
-    const runner = {
+    const runner: Runner = {
       id,
       name,
       gender,
@@ -286,10 +252,6 @@ async function main() {
       postcard_ids: [],
       sponsors,
     };
-
-    if (nameZh) {
-      runner['name:zh'] = nameZh;
-    }
 
     // Display summary
     console.log(chalk.bold.cyan('\n📝 Runner Summary:\n'));
@@ -395,11 +357,8 @@ async function main() {
 
           // Compress image
           const compressSpinner = ora('Compressing image with TinyPNG...').start();
-          const { originalSize: origSize, compressedSize, compressionRatio } = await compressImage(
-            tempPath,
-            avatarPath,
-            apiKey
-          );
+          const { originalSize: origSize, compressedSize, compressionRatio } =
+            await compressImage(tempPath, avatarPath, apiKey);
           compressSpinner.succeed(
             chalk.green(
               `Compressed: ${chalk.bold(formatFileSize(origSize))} → ${chalk.bold(formatFileSize(compressedSize))} (${chalk.bold(compressionRatio + '%')} reduction)`
@@ -410,12 +369,11 @@ async function main() {
           fs.unlinkSync(tempPath);
 
           console.log(
-            chalk.green(
-              `\n✓ Avatar saved to: ${chalk.bold(`public/runner/${id}/avatar.jpg`)}`
-            )
+            chalk.green(`\n✓ Avatar saved to: ${chalk.bold(`public/runner/${id}/avatar.jpg`)}`)
           );
         } catch (error) {
-          console.error(chalk.red(`\n❌ Failed to process avatar: ${error.message}`));
+          const err = error as Error;
+          console.error(chalk.red(`\n❌ Failed to process avatar: ${err.message}`));
           console.log(
             chalk.yellow(
               `  Please manually add the avatar image as: ${chalk.bold(`public/runner/${id}/avatar.jpg`)}`
@@ -436,28 +394,23 @@ async function main() {
       throw error;
     }
   } catch (error) {
-    if (error.name === 'ExitPromptError') {
+    if ((error as any).name === 'ExitPromptError') {
       console.log(chalk.yellow('\n⚠ Operation cancelled by user.\n'));
       process.exit(0);
     }
-    console.error(chalk.red('\n❌ Error:'), error.message);
+    const err = error as Error;
+    console.error(chalk.red('\n❌ Error:'), err.message);
     process.exit(1);
   }
 }
 
 // Format runner entry for TypeScript file
-function formatRunnerEntry(runner) {
+function formatRunnerEntry(runner: Runner): string {
   const lines = ['  {'];
 
   // Add each field
   lines.push(`    id: '${runner.id}',`);
   lines.push(`    name: '${runner.name}',`);
-
-  // Add Chinese name if exists
-  if (runner['name:zh']) {
-    lines.push(`    'name:zh': '${runner['name:zh']}',`);
-  }
-
   lines.push(`    gender: '${runner.gender}',`);
   lines.push(`    nationality: '${runner.nationality}',`);
   lines.push(`    itra_url: '${runner.itra_url}',`);

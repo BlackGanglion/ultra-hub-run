@@ -64,6 +64,7 @@ export default [
       'build/**',
       '*.config.js',
       '*.config.mjs',
+      'tool/**',
     ],
   },
 ];

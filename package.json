@@ -10,7 +10,8 @@
     "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
     "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,css,scss,md}\"",
-    "prepare": "husky"
+    "prepare": "husky",
+    "add-runner": "tsx tool/add-runner.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
@@ -29,12 +30,15 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
     "@eslint/js": "^9.38.0",
+    "@inquirer/prompts": "^7.9.0",
     "@tailwindcss/postcss": "^4.1.16",
     "@types/node": "^20.19.23",
+    "@types/node-fetch": "^2.6.13",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "@typescript-eslint/eslint-plugin": "^8.46.2",
     "@typescript-eslint/parser": "^8.46.2",
+    "chalk": "^5.6.2",
     "eslint": "^9.38.0",
     "eslint-config-next": "^15.5.6",
     "eslint-config-prettier": "^10.1.8",
@@ -43,8 +47,12 @@
     "eslint-plugin-react-hooks": "^7.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.6",
+    "node-fetch": "^2.7.0",
+    "ora": "^9.0.0",
     "prettier": "^3.6.2",
     "tailwindcss": "^4.1.16",
+    "tinify": "^1.8.2",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.3"
   },
   "lint-staged": {

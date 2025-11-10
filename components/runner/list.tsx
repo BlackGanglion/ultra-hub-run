@@ -11,6 +11,7 @@ import { SponsorList } from '@database/sponsor';
 import type { GroupByType, GroupedRunners } from '@/types/runner';
 import { getLocalizedRunnerName } from '@/utils/locale';
 import CountryFlag from '@/components/common/CountryFlag';
+import AvatarImage from './AvatarImage';
 
 interface RunnerListProps {
   onGroupChange?: (groupBy: GroupByType, groupKeys: string[]) => void;
@@ -192,13 +193,12 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                       {/* Mobile Layout - Horizontal */}
                       <div className="flex sm:hidden items-center gap-3">
                         {/* Avatar */}
-                        <div className="w-16 h-16 shrink-0 overflow-hidden rounded-lg bg-gray-100">
-                          <Image
-                            src={`/runner/${runner.id}/avatar.jpg`}
-                            alt={runner.name}
+                        <div className="w-16 h-16 shrink-0 overflow-hidden rounded-lg">
+                          <AvatarImage
+                            runnerId={runner.id}
+                            runnerName={runner.name}
                             width={64}
                             height={64}
-                            className="w-full h-full object-cover"
                           />
                         </div>
 
@@ -224,10 +224,10 @@ export default function Runners({ onGroupChange }: RunnerListProps = {}) {
                       {/* Desktop Layout - Vertical */}
                       <div className="hidden sm:block">
                         {/* Avatar */}
-                        <div className="w-full aspect-square overflow-hidden bg-gray-100 mb-3">
-                          <Image
-                            src={`/runner/${runner.id}/avatar.jpg`}
-                            alt={runner.name}
+                        <div className="w-full aspect-square overflow-hidden mb-3">
+                          <AvatarImage
+                            runnerId={runner.id}
+                            runnerName={runner.name}
                             width={240}
                             height={240}
                             className="w-full h-full object-cover transition-all duration-300"

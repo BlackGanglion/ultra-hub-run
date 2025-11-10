@@ -10,6 +10,7 @@ import { SponsorList } from '@database/sponsor';
 import { getLocalizedRunnerName } from '@/utils/locale';
 import { searchRunners } from '@/utils/search';
 import CountryFlag from '@/components/common/CountryFlag';
+import AvatarImage from '@/components/runner/AvatarImage';
 
 interface SearchResultProps {
   searchTerm: string;
@@ -59,9 +60,9 @@ export default function SearchResult({ searchTerm }: SearchResultProps) {
               className="flex items-center gap-4 p-3 sm:p-4 bg-card rounded-lg border border-border hover:border-primary transition-all duration-300 hover:shadow-md"
             >
               <div className="shrink-0">
-                <Image
-                  src={`/runner/${runner.id}/avatar.jpg`}
-                  alt={localizedName}
+                <AvatarImage
+                  runnerId={runner.id}
+                  runnerName={localizedName}
                   width={80}
                   height={80}
                   className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg"

@@ -38,7 +38,14 @@ export default function IndexHeader() {
     >
       <div className="flex h-14 w-full flex-row items-center justify-between">
         <Link href="/" className="cursor-pointer">
-          <Image src={logoSrc} alt="Ultrahub Logo" width={120} height={32} className="h-8 w-auto" />
+          <Image
+            src={logoSrc}
+            alt="Ultrahub Logo"
+            width={120}
+            height={32}
+            className="h-8 w-auto"
+            priority
+          />
         </Link>
         <div className="flex items-center gap-2">
           <ThemeToggle />

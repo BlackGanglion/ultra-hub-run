@@ -12,6 +12,7 @@ import SocialMediaLinks from './SocialMediaLinks';
 import PerformanceLinks from './PerformanceLinks';
 import PromoVideo from './PromoVideo';
 import PostcardVideo from './PostcardVideo';
+import AvatarImage from './AvatarImage';
 
 export default function RunnerDetail(props: { id: string }) {
   const [mounted, setMounted] = useState(false);
@@ -36,14 +37,8 @@ export default function RunnerDetail(props: { id: string }) {
       {/* Main Content - Photo Left, Info Right */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         {/* Left - Square Photo */}
-        <div className="md:sticky md:top-4 md:self-start w-full aspect-square overflow-hidden bg-gray-100">
-          <Image
-            src={`/runner/${runner.id}/avatar.jpg`}
-            alt={localizedName}
-            width={600}
-            height={600}
-            className="w-full h-full object-cover"
-          />
+        <div className="md:sticky md:top-4 md:self-start w-full aspect-square overflow-hidden">
+          <AvatarImage runnerId={runner.id} runnerName={localizedName} />
         </div>
 
         {/* Right - Basic Info */}

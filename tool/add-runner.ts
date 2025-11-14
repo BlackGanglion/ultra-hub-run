@@ -14,6 +14,7 @@ import ora from 'ora';
 import fetch from 'node-fetch';
 import tinify from 'tinify';
 import { SponsorList } from '@/database/sponsor';
+import { RunnerList } from '@/database/runner';
 import type { Runner } from '@/types/runner';
 
 // Get __dirname equivalent in ESM
@@ -49,6 +50,25 @@ function validateRequired(value: string): string | true {
     return 'This field is required';
   }
   return true;
+}
+
+// Check if a runner with the same name already exists
+function validateUniqueName(name: string): string | true {
+  if (!name || name.trim() === '') {
+    return 'This field is required';
+  }
+  const existingRunner = RunnerList.find(
+    (runner) => runner.name.toLowerCase() === name.trim().toLowerCase()
+  );
+  if (existingRunner) {
+    return `A runner with the name "${existingRunner.name}" already exists (ID: ${existingRunner.id})`;
+  }
+  return true;
+}
+
+// Check if a runner with the same ID already exists
+function isIdDuplicate(id: string): boolean {
+  return RunnerList.some((runner) => runner.id === id);
 }
 
 // Download image from URL
@@ -127,11 +147,32 @@ async function main(): Promise<void> {
 
     const name = await input({
       message: 'Runner name:',
-      validate: validateRequired,
+      validate: validateUniqueName,
     });
 
-    const id = generateId(name);
-    console.log(chalk.gray(`   Generated ID: ${id}\n`));
+    let id = generateId(name);
+
+    // Check if generated ID is duplicate
+    if (isIdDuplicate(id)) {
+      console.log(chalk.red(`   ⚠ Generated ID "${id}" already exists!\n`));
+
+      id = await input({
+        message: 'Please enter a unique ID:',
+        default: id,
+        validate: (value) => {
+          if (!value || value.trim() === '') {
+            return 'ID is required';
+          }
+          if (isIdDuplicate(value.trim())) {
+            return `ID "${value.trim()}" already exists. Please choose a different ID.`;
+          }
+          return true;
+        },
+      });
+      console.log(chalk.green(`   ✓ Using ID: ${id}\n`));
+    } else {
+      console.log(chalk.gray(`   Generated ID: ${id}\n`));
+    }
 
     const gender = await select({
       message: 'Gender:',

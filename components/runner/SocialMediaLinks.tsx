@@ -30,6 +30,12 @@ const SocialPlatforms: SocialPlatform[] = [
     svgLogoLight: '/common/Instagram-light.svg',
   },
   {
+    name: 'Substack',
+    key: 'substack_url',
+    svgLogoDark: '/common/substack-dark.svg',
+    svgLogoLight: '/common/substack-light.svg',
+  },
+  {
     name: 'X',
     key: 'x_url',
     svgLogoDark: '/common/X-dark.svg',

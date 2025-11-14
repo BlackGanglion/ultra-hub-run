@@ -61,4 +61,14 @@ export const SponsorList: Record<string, Sponsor> = {
     dark: '/sponsor/TNF/TNF-dark.svg',
     light: '/sponsor/TNF/TNF-light.svg',
   },
+  Nike: {
+    official: 'https://www.nike.com',
+    dark: '/sponsor/Nike/Nike-dark.svg',
+    light: '/sponsor/Nike/Nike-light.svg',
+  },
+  Kailas: {
+    official: 'https://kailasgear.com',
+    dark: '/sponsor/Kailas/Kailas-dark.svg',
+    light: '/sponsor/Kailas/Kailas-light.svg',
+  },
 };

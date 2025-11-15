@@ -71,4 +71,9 @@ export const SponsorList: Record<string, Sponsor> = {
     dark: '/sponsor/Kailas/Kailas-dark.svg',
     light: '/sponsor/Kailas/Kailas-light.svg',
   },
+  Merrell: {
+    official: 'https://www.merrell.com',
+    dark: '/sponsor/Merrell/Merrell-dark.svg',
+    light: '/sponsor/Merrell/Merrell-light.svg',
+  },
 };

@@ -76,4 +76,19 @@ export const SponsorList: Record<string, Sponsor> = {
     dark: '/sponsor/Merrell/Merrell-dark.svg',
     light: '/sponsor/Merrell/Merrell-light.svg',
   },
+  Altra: {
+    official: 'https://www.altrarunning.com',
+    dark: '/sponsor/Altra/Altra.png',
+    light: '/sponsor/Altra/Altra.png',
+  },
+  norda: {
+    official: 'https://www.norda.run',
+    dark: '/sponsor/norda/norda-dark.svg',
+    light: '/sponsor/norda/norda-light.svg',
+  },
+  Silva: {
+    official: 'https://silvasweden.com',
+    dark: '/sponsor/Silva/Silva-dark.png',
+    light: '/sponsor/Silva/Silva-light.png',
+  },
 };

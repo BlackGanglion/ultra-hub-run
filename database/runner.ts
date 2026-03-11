@@ -742,7 +742,7 @@ export const RunnerList: Runner[] = [
     utmb_url: 'https://utmb.world/runner/124391.manuel.merillas',
     strava_url: null,
     x_url: null,
-    instagram_url: null,
+    instagram_url: 'https://www.instagram.com/manuel_merillas/',
     facebook_url: null,
     tiktok_url: null,
     wikipedia_url: null,
